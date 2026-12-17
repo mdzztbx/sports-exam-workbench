@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#122830">
-  <meta name="description" content="基于 Obsidian 库真实资料整理的体育综合 346 静态备考工作台：进度核验、三科索引、今日清单、主动回忆与真题复盘。">
-  <title>体育考研工作台 · 2026 体育综合 346</title>
+  <meta name="description" content="体育综合 346 首日启动版静态备考工作台：从 D1 出发，用计划表、三科索引、今日清单、主动回忆与真题复盘完成备考闭环。">
+  <title>体育考研工作台 · 2026 体育综合 346 · 首日启动版</title>
   <style>
     :root {
       --paper: #f4efe5;
@@ -413,7 +413,7 @@
     .today-grid { display: grid; grid-template-columns: minmax(0, 1.14fr) minmax(310px, .86fr); gap: 22px; align-items: stretch; }
     .today-plan { min-width: 0; padding: 30px; background: var(--surface); border: 1px solid var(--line); border-radius: 26px; box-shadow: var(--shadow); }
     .today-head { display: flex; justify-content: space-between; align-items: center; gap: 18px; }
-    .today-head h3 { margin: 0; font-family: var(--serif); font-size: clamp(1.75rem, 2.6vw, 2.25rem); line-height: 1.3; font-weight: 700; letter-spacing: -.035em; }
+    .today-head h3 { margin: 0; font-family: var(--serif); font-size: clamp(1.55rem, 2.25vw, 2.05rem); line-height: 1.3; font-weight: 700; letter-spacing: -.035em; white-space: nowrap; }
     .today-progress { display: flex; align-items: center; gap: 11px; flex-shrink: 0; }
     .mini-ring { --p: 0; position: relative; width: 66px; height: 66px; display: grid; place-items: center; border-radius: 50%; background: conic-gradient(var(--accent) calc(var(--p) * 1%), #ece3d4 0); transition: background .35s ease; }
     .mini-ring::before { content: ""; position: absolute; inset: 6px; background: var(--surface); border-radius: 50%; }
@@ -618,62 +618,140 @@
     .drill-history strong { color: var(--ink-soft); }
     .draft-state { margin-left: auto; color: var(--muted); font-size: 10.8px; white-space: nowrap; }
 
-    /* ---------- Audit ---------- */
-    .audit-manifesto { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 22px; padding: 17px 20px; color: #6d4f1c; background: #fff5e1; border: 1px solid #efdcb2; border-radius: 17px; font-size: 13px; line-height: 1.78; }
-    .audit-manifesto svg { width: 19px; height: 19px; margin-top: 3px; flex: 0 0 19px; fill: none; stroke: #ad6a24; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-    .audit-manifesto strong { color: var(--ink); }
-    .audit-card { min-width: 0; padding: 27px 28px 25px; background: var(--surface); border: 1px solid var(--line); border-radius: 24px; box-shadow: var(--shadow-small); }
-    .audit-card-head { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 19px; }
-    .audit-badge { display: grid; place-items: center; width: 38px; height: 38px; flex: 0 0 38px; color: var(--accent-deep); background: var(--accent-soft); border-radius: 11px; }
-    .audit-badge.is-teal { color: var(--teal-deep); background: var(--teal-soft); }
-    .audit-badge.is-blue { color: #344fa7; background: var(--blue-soft); }
-    .audit-badge svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-    .audit-card-head h3 { margin: 0; font-family: var(--serif); font-size: 22px; line-height: 1.4; font-weight: 700; letter-spacing: -.025em; }
-    .audit-card-head p { margin: 3px 0 0; color: var(--muted); font-size: 11.5px; line-height: 1.65; }
-    .table-scroll { overflow-x: auto; margin: 0 -6px; padding: 0 6px 4px; scrollbar-width: thin; scrollbar-color: #d5c8b4 transparent; }
-    .audit-table { width: 100%; min-width: 860px; border-collapse: separate; border-spacing: 0; font-size: 12.2px; line-height: 1.65; }
-    .audit-table th { padding: 9px 10px; color: var(--muted); background: #f7f1e6; font-size: 10.5px; font-weight: 800; letter-spacing: .055em; text-align: left; white-space: nowrap; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .audit-table th:first-child { border-left: 1px solid var(--line); border-radius: 10px 0 0 10px; }
-    .audit-table th:last-child { border-right: 1px solid var(--line); border-radius: 0 10px 10px 0; }
-    .audit-table td { padding: 12px 10px; vertical-align: top; color: var(--ink-soft); border-bottom: 1px solid #eee6da; }
-    .audit-table tr:last-child td { border-bottom: 0; }
-    .audit-table strong { color: var(--ink); }
-    .audit-table code, .audit-code { color: var(--ink-soft); background: #f2ece1; border-radius: 5px; padding: 1px 5px; font-family: var(--mono); font-size: 10.5px; overflow-wrap: anywhere; }
-    .file-name { display: block; color: var(--ink); font-weight: 700; white-space: nowrap; }
-    .version-note { display: block; margin-top: 2px; color: var(--muted); font-size: 10.5px; white-space: nowrap; }
-    .adopt-tag, .old-tag { display: inline-flex; padding: 3px 7px; border-radius: 6px; font-size: 10px; font-weight: 800; white-space: nowrap; }
-    .adopt-tag { color: var(--teal-deep); background: var(--teal-soft); }
-    .old-tag { color: var(--muted); background: #f0ebe2; }
-    .verdict { display: flex; align-items: flex-start; gap: 11px; margin-top: 17px; padding: 14px 16px; color: #345450; background: #edf7f4; border: 1px solid #cfe7e0; border-radius: 14px; font-size: 12.2px; line-height: 1.75; }
-    .verdict svg { width: 17px; height: 17px; margin-top: 3px; flex: 0 0 17px; fill: none; stroke: var(--teal); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-    .verdict strong { color: var(--ink); }
-    .audit-two-col { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: 22px; align-items: start; margin-top: 22px; }
-    .gap-stack { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
-    .audit-table.is-compact { min-width: 0; table-layout: fixed; }
-    .audit-table.is-compact th, .audit-table.is-compact td { padding-left: 8px; padding-right: 8px; overflow-wrap: anywhere; }
-    .audit-table.is-compact th:nth-child(1) { width: 31%; }
-    .audit-table.is-compact th:nth-child(2) { width: 13%; }
-    .audit-table.is-compact th:nth-child(3) { width: 29%; }
-    .audit-table.is-compact th:nth-child(4) { width: 27%; }
-    .audit-table.is-compact code { padding: 1px 4px; font-size: 10px; white-space: nowrap; }
-    .actual-num { display: inline-flex; align-items: baseline; gap: 3px; color: var(--teal-deep); font: 700 18px/1 Georgia, serif; }
-    .claim-muted { color: var(--muted); }
-    .mismatch { display: inline-flex; padding: 2px 6px; color: #994826; background: #ffe9dc; border-radius: 5px; font-size: 10px; font-weight: 800; white-space: nowrap; }
-    .match { display: inline-flex; padding: 2px 6px; color: var(--teal-deep); background: var(--teal-soft); border-radius: 5px; font-size: 10px; font-weight: 800; white-space: nowrap; }
-    .gap-big { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 13px; margin-top: 3px; }
-    .gap-big strong { color: var(--ink); font: 700 33px/1.05 Georgia, serif; letter-spacing: -.035em; }
-    .gap-big span { color: var(--muted); font-size: 11.5px; }
-    .gap-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 16px; }
-    .gap-fact { padding: 9px 10px; background: var(--surface-soft); border: 1px solid #eee5d8; border-radius: 10px; color: var(--muted); font-size: 10.8px; line-height: 1.5; }
-    .gap-fact strong { display: block; color: var(--ink); font: 700 17px/1.25 Georgia, serif; }
-    .gap-copy { margin: 14px 0 0; color: var(--ink-soft); font-size: 12.2px; line-height: 1.82; }
-    .gap-copy + .gap-copy { margin-top: 8px; }
-    .gap-copy strong { color: var(--ink); }
-    .gap-warning { display: inline-flex; align-items: center; gap: 5px; margin-top: 12px; padding: 5px 9px; color: #924423; background: #ffe9dc; border-radius: 8px; font-size: 11px; font-weight: 800; line-height: 1.4; }
-    details.dup-detail { margin-top: 12px; color: var(--muted); font-size: 11px; }
-    details.dup-detail summary { width: fit-content; cursor: pointer; color: var(--ink-soft); font-weight: 700; }
-    details.dup-detail ul { margin: 8px 0 0; padding-left: 18px; line-height: 1.8; overflow-wrap: anywhere; }
+    /* ---------- First-day overview ---------- */
+    .donut-value { transition: stroke-dashoffset .45s ease; }
+    .donut-center strong b { font: inherit; color: inherit; }
+    .launch-tag { display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 6px; color: var(--subj-ink); background: var(--subj-soft); font-size: 10.5px; font-weight: 800; }
+    .launch-line { margin: 10px 0 7px; color: var(--ink-soft); font-size: 12.3px; line-height: 1.72; }
+    .launch-board .sp-number strong { font-size: 29px; letter-spacing: -.04em; }
+    .day-rule-note { display: flex; align-items: flex-start; gap: 11px; padding: 14px 18px; color: #315954; background: #edf7f4; border: 1px solid #cfe7e0; border-radius: 17px; font-size: 12.5px; line-height: 1.72; }
+    .day-rule-note svg { width: 17px; height: 17px; margin-top: 3px; flex: 0 0 17px; fill: none; stroke: var(--teal); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .day-rule-note strong { color: var(--ink); }
+    .week-chip { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; color: #8f4824; background: #fff0dc; border-radius: 999px; font-size: 10.5px; font-weight: 800; white-space: nowrap; }
+    .first-day-why .recent-topic { line-height: 1.5; }
+    .first-day-why .recent-topic br + * { display: inline; }
+    .first-day-why .recent-note strong { color: var(--ink); }
+    .d1-flow-card { overflow: hidden; }
+    .d1-flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 23px 0 0; padding: 0; list-style: none; }
+    .flow-step { position: relative; display: flex; align-items: flex-start; gap: 11px; min-width: 0; padding: 15px 14px; background: var(--surface-soft); border: 1px solid var(--line); border-radius: 15px; }
+    .flow-step:not(:last-child)::after { content: ""; position: absolute; right: -10px; top: 50%; width: 8px; height: 8px; border-top: 1.8px solid var(--line-strong); border-right: 1.8px solid var(--line-strong); transform: translateY(-50%) rotate(45deg); z-index: 2; }
+    .flow-num { display: grid; place-items: center; width: 31px; height: 31px; flex: 0 0 31px; color: var(--cream); background: var(--ink); border-radius: 10px; font: 700 11px/1 Georgia, serif; }
+    .flow-step:nth-child(2) .flow-num { background: var(--physiology); }
+    .flow-step:nth-child(3) .flow-num { background: var(--training); }
+    .flow-step:nth-child(4) .flow-num { background: var(--school); }
+    .flow-step strong { display: block; color: var(--ink); font-size: 13.5px; line-height: 1.45; }
+    .flow-step p { margin: 4px 0 0; color: var(--muted); font-size: 11.5px; line-height: 1.65; }
 
+    /* ---------- Study plan ---------- */
+    .plan-shell { display: flex; flex-direction: column; gap: 22px; }
+    .route-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .route-card { --phase: var(--accent); --phase-ink: var(--accent-deep); --phase-soft: var(--accent-soft); position: relative; display: flex; flex-direction: column; min-width: 0; padding: 22px 20px 20px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow-small); }
+    .route-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--phase); opacity: .78; }
+    .route-r2 { --phase: var(--teal); --phase-ink: var(--teal-deep); --phase-soft: var(--teal-soft); }
+    .route-r3 { --phase: var(--school); --phase-ink: #344fa7; --phase-soft: var(--blue-soft); }
+    .route-app { --phase: #b7791f; --phase-ink: #805513; --phase-soft: #fff0cc; }
+    .route-card.is-current { background: linear-gradient(150deg, #fffaf0 0%, #fff3dd 100%); border-color: #efc785; box-shadow: 0 17px 38px rgba(185, 106, 37, .13); }
+    .route-card.is-current::before { height: 6px; opacity: 1; }
+    .route-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .route-code { display: inline-grid; place-items: center; min-width: 39px; height: 29px; padding: 0 8px; color: var(--phase-ink); background: var(--phase-soft); border-radius: 9px; font: 800 12px/1 Georgia, var(--sans); }
+    .route-state { color: var(--muted); font-size: 10.5px; font-weight: 700; white-space: nowrap; }
+    .route-card.is-current .route-state { color: var(--accent-deep); font-weight: 800; }
+    .route-kicker { margin: 19px 0 2px; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .1em; }
+    .route-card h3 { margin: 0; font-family: var(--serif); font-size: 27px; line-height: 1.3; font-weight: 700; letter-spacing: -.035em; }
+    .route-date { display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px 9px; margin-top: 11px; }
+    .route-date strong { color: var(--phase-ink); font: 700 14px/1.3 Georgia, serif; letter-spacing: .01em; }
+    .route-date span { color: var(--muted); font-size: 10.8px; }
+    .route-desc { min-height: 48px; margin: 15px 0 15px; color: var(--ink-soft); font-size: 12.8px; line-height: 1.8; }
+    .route-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .route-tags span { padding: 4px 8px; color: var(--ink-soft); background: var(--surface-soft); border: 1px solid #eee5d8; border-radius: 999px; font-size: 10.8px; line-height: 1.4; }
+    .route-foot { margin-top: auto; padding-top: 16px; color: var(--muted); font-size: 11px; line-height: 1.6; }
+    .route-card.is-current .route-foot { color: var(--accent-deep); font-weight: 700; }
+    .plan-table-card { padding: 27px 28px 25px; background: var(--surface); border: 1px solid var(--line); border-radius: 25px; box-shadow: var(--shadow); }
+    .plan-table-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; margin-bottom: 19px; }
+    .plan-table-head h3 { margin: 0; font-family: var(--serif); font-size: 24px; line-height: 1.4; font-weight: 700; letter-spacing: -.025em; }
+    .plan-table-head p { margin: 4px 0 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
+    .plan-legend { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px 12px; color: var(--muted); font-size: 11px; }
+    .plan-legend span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+    .plan-legend i { width: 7px; height: 7px; border-radius: 50%; background: var(--legend); }
+    .plan-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; scrollbar-width: thin; scrollbar-color: #d5c8b4 transparent; }
+    .plan-table { width: 100%; min-width: 850px; border-collapse: collapse; font-size: 12.4px; line-height: 1.65; }
+    .plan-table th { padding: 11px 12px; color: var(--muted); background: #f7f1e6; border-bottom: 1px solid var(--line); font-size: 10.8px; font-weight: 800; letter-spacing: .04em; text-align: left; white-space: nowrap; }
+    .plan-table th:nth-child(1) { width: 12%; }
+    .plan-table th:nth-child(2) { width: 16%; }
+    .plan-table th:nth-child(3), .plan-table th:nth-child(4) { width: 20%; }
+    .plan-table th:nth-child(5), .plan-table th:nth-child(6) { width: 16%; }
+    .plan-table td { padding: 14px 12px; vertical-align: middle; color: var(--ink-soft); border-bottom: 1px solid #eee6da; }
+    .plan-table tbody tr:last-child td { border-bottom: 0; }
+    .plan-table tbody tr { transition: background .18s ease; }
+    .plan-table tbody tr:hover { background: #fffcf5; }
+    .plan-table tr.is-current-week { background: #fff7e7; }
+    .plan-table tr.is-current-week td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+    .week-cell strong { display: block; color: var(--ink); font: 700 18px/1.25 Georgia, serif; }
+    .week-cell small { display: block; margin-top: 3px; color: var(--muted); font-size: 10.5px; }
+    .now-pill { display: inline-flex; margin-top: 6px; padding: 2px 6px; color: var(--accent-deep); background: var(--accent-soft); border-radius: 5px; font-size: 9.5px; font-weight: 800; white-space: nowrap; }
+    .date-cell strong { display: block; color: var(--ink-soft); font: 700 11.8px/1.45 Georgia, serif; letter-spacing: .01em; }
+    .date-cell small { display: block; color: var(--muted); font-size: 10.5px; }
+    .subject-cell { font-weight: 600; }
+    .subject-cell.is-empty { color: #a4a9a6; font-weight: 400; }
+    .rhythm-cell { color: var(--muted); font-size: 11.5px; }
+    .plan-table-note { margin: 14px 0 0; color: var(--muted); font-size: 11px; line-height: 1.72; }
+    .plan-table-note strong { color: var(--ink-soft); }
+    .plan-notes-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+    .plan-note-card { min-width: 0; padding: 25px 25px 23px; background: var(--surface); border: 1px solid var(--line); border-radius: 23px; box-shadow: var(--shadow-small); }
+    .plan-note-card h3 { margin: 0 0 4px; font-family: var(--serif); font-size: 21px; line-height: 1.4; font-weight: 700; letter-spacing: -.02em; }
+    .plan-note-card > p { margin: 0 0 15px; color: var(--muted); font-size: 11.5px; line-height: 1.65; }
+    .method-list { display: flex; flex-direction: column; gap: 9px; }
+    .method-item { display: grid; grid-template-columns: 33px minmax(0, 1fr); gap: 10px; align-items: start; padding: 11px 12px; background: var(--surface-soft); border: 1px solid #eee5d8; border-radius: 12px; }
+    .method-no { display: grid; place-items: center; width: 30px; height: 30px; color: var(--cream); background: var(--night-2); border-radius: 9px; font: 700 10.5px/1 Georgia, serif; }
+    .method-item strong { display: block; color: var(--ink); font-size: 12.8px; line-height: 1.5; }
+    .method-item span { display: block; margin-top: 2px; color: var(--muted); font-size: 11.5px; line-height: 1.68; }
+    .plan-truth-list { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .plan-truth-list li { position: relative; padding-left: 20px; color: var(--ink-soft); font-size: 12.4px; line-height: 1.78; }
+    .plan-truth-list li::before { content: ""; position: absolute; left: 1px; top: .68em; width: 7px; height: 7px; border: 2px solid var(--teal); border-radius: 50%; }
+    .plan-truth-list strong { color: var(--ink); }
+    .plan-truth-list code { padding: 1px 5px; color: var(--ink-soft); background: #f2ece1; border-radius: 5px; font-family: var(--mono); font-size: 10.5px; overflow-wrap: anywhere; }
+    .provenance { margin-top: 15px; padding-top: 13px; border-top: 1px dashed var(--line-strong); color: var(--muted); font-size: 11.5px; line-height: 1.75; }
+    .provenance summary { width: fit-content; cursor: pointer; color: var(--ink-soft); font-weight: 700; }
+    .provenance p { margin: 9px 0 0; }
+
+    @media (max-width: 1040px) {
+      .route-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .route-desc { min-height: 0; }
+    }
+    @media (max-width: 900px) {
+      .d1-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .flow-step:nth-child(2)::after { display: none; }
+      .plan-notes-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      .route-grid { grid-template-columns: 1fr; }
+      .plan-table-card, .plan-note-card { padding: 23px 19px 21px; }
+      .plan-table-head { align-items: flex-start; flex-direction: column; gap: 10px; }
+      .plan-legend { justify-content: flex-start; }
+      .plan-table-wrap { overflow: visible; border: 0; border-radius: 0; }
+      .plan-table { display: block; min-width: 0; }
+      .plan-table thead { display: none; }
+      .plan-table tbody { display: grid; gap: 11px; }
+      .plan-table tr { display: block; padding: 15px 15px 13px; background: var(--surface-soft); border: 1px solid var(--line); border-radius: 15px; }
+      .plan-table tr.is-current-week { background: #fff6e3; border-color: #efc785; }
+      .plan-table td { display: grid; grid-template-columns: 82px minmax(0, 1fr); gap: 9px; padding: 6px 0; border: 0; font-size: 12.5px; }
+      .plan-table td::before { content: attr(data-label); color: var(--muted); font-size: 10.5px; font-weight: 700; letter-spacing: .04em; }
+      .plan-table tr.is-current-week td:first-child { box-shadow: none; }
+      .plan-table .week-cell { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 8px; margin-bottom: 5px; padding: 0 0 9px; border-bottom: 1px dashed var(--line-strong); }
+      .plan-table .week-cell::before { display: none; }
+      .plan-table .week-cell strong { font-size: 19px; }
+      .plan-table .week-cell small { margin-top: 0; }
+      .now-pill { margin: 0 0 0 auto; }
+      .date-cell strong { display: inline; }
+      .date-cell small { display: none; }
+      .date-cell { align-items: baseline; }
+    }
+    @media (max-width: 520px) {
+      .d1-flow { grid-template-columns: 1fr; }
+      .flow-step::after { display: none !important; }
+      .launch-board .sp-number { display: flex; align-items: baseline; gap: 8px; }
+      .launch-board .sp-number strong { font-size: 24px; }
+    }
     .site-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 24px; margin-top: 64px; padding: 22px 0 30px; color: var(--muted); border-top: 1px solid var(--line); font-size: 11.5px; }
     .site-footer strong { color: var(--ink-soft); font-weight: 700; }
     .toast { position: fixed; z-index: 120; right: 24px; bottom: 24px; max-width: min(380px, calc(100vw - 32px)); padding: 12px 16px; color: var(--cream); background: var(--night); border: 1px solid rgba(255,255,255,.1); border-radius: 13px; box-shadow: 0 16px 40px rgba(5,20,26,.28); font-size: 12.5px; font-weight: 600; line-height: 1.6; opacity: 0; transform: translateY(14px); pointer-events: none; transition: opacity .22s ease, transform .22s ease; }
@@ -715,7 +793,7 @@
     @media (max-width: 940px) {
       .section-heading { align-items: flex-start; flex-direction: column; gap: 14px; }
       .source-badge { max-width: 100%; }
-      .progress-grid, .overview-lower, .today-grid, .review-grid, .drill-workspace, .audit-two-col { grid-template-columns: 1fr; }
+      .progress-grid, .overview-lower, .today-grid, .review-grid, .drill-workspace { grid-template-columns: 1fr; }
       .write-pane { border-right: 0; border-bottom: 1px solid var(--line); }
       .review-pulse { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 26px; }
       .review-pulse .card-head, .review-pulse .pulse-foot { grid-column: 1 / -1; }
@@ -744,7 +822,7 @@
       .subject-progress-row { padding: 17px 17px; gap: 12px; }
       .sp-number { min-width: 60px; padding-left: 12px; }
       .overview-lower { margin-top: 16px; gap: 16px; }
-      .phase-card, .recent-card, .milestone-card, .audit-card { padding: 24px 21px 22px; }
+      .phase-card, .recent-card, .milestone-card { padding: 24px 21px 22px; }
       .milestone-head { align-items: flex-start; flex-direction: column; gap: 9px; }
       .milestone-track { grid-template-columns: 1fr; gap: 0; margin-top: 21px; padding-left: 4px; }
       .milestone-track::before { left: 13px; right: auto; top: 10px; bottom: 10px; width: 2px; height: auto; background: linear-gradient(180deg, #b8cbc5 0%, #d9d0c1 32%, #d9d0c1 79%, #f2c17a 100%); }
@@ -775,8 +853,6 @@
       .write-pane, .review-pane { padding: 24px 20px; }
       .self-ratings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .draft-state { margin-left: 0; width: 100%; }
-      .audit-manifesto { padding: 15px 16px; }
-      .gap-facts { grid-template-columns: repeat(2, 1fr); }
       .toast { left: 16px; right: 16px; bottom: 16px; max-width: none; }
     }
     @media (max-width: 520px) {
@@ -810,7 +886,6 @@
       .flashcard h3 { font-size: 1.5rem; }
       .deck-stats { gap: 5px; }
       .save-review-row { align-items: flex-start; }
-      .gap-facts { grid-template-columns: 1fr; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -827,8 +902,8 @@
         <span class="brand-copy"><strong>体育考研</strong><small>STUDY WORKBENCH</small></span>
       </a>
       <div class="side-score" aria-label="初试倒计时">
-        <span class="side-score-label">初试倒计时</span>
-        <div class="side-score-line"><strong id="sideDays">03</strong><span id="sideDaysUnit">天</span></div>
+        <span class="side-score-label">初试倒计时 · 首日</span>
+        <div class="side-score-line"><strong id="sideDays">190</strong><span id="sideDaysUnit">天</span></div>
         <p><span>2026.12.20</span><span>北京时间</span></p>
       </div>
       <nav class="primary-nav" aria-label="页面分区">
@@ -844,8 +919,8 @@
           <a class="nav-link" href="#drill" data-nav="drill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4z"/></svg><span>真题练习</span><small>05</small></a>
         </div>
         <div class="nav-group">
-          <p class="nav-label">依据</p>
-          <a class="nav-link" href="#audit" data-nav="audit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.6 3.3 7.7 8 9 4.7-1.3 8-4.4 8-9V6z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg><span>口径核验</span><small>06</small></a>
+          <p class="nav-label">路线</p>
+          <a class="nav-link" href="#plan" data-nav="plan"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2.5v3M16 2.5v3M3 9h18M8 13h2M14 13h2M8 17h2"/></svg><span>备考计划表</span><small>06</small></a>
         </div>
       </nav>
       <div class="sidebar-foot">
@@ -861,30 +936,30 @@
       <div class="main-inner">
         <header class="topline">
           <div class="breadcrumb"><span class="live-dot" aria-hidden="true"></span><span>2026 体育综合 346</span><span class="slash">/</span><strong id="topSection">备考总览</strong></div>
-          <div class="topline-meta"><span id="topDate">2026 年 12 月 17 日 · 星期四</span><span class="snapshot-pill">数据快照 · 2026-12-17</span></div>
+          <div class="topline-meta"><span id="topDate">2026 年 6 月 13 日 · 星期六</span><span class="snapshot-pill">首日视角 · D1</span></div>
         </header>
         <div class="storage-warning" id="storageWarning" role="alert" hidden>当前浏览器未允许本地存储；页面仍可浏览，但清单、计时和自测记录在刷新后可能丢失。</div>
 
         <section id="overview" aria-labelledby="hero-title">
           <div class="hero">
             <div class="hero-copy">
-              <p class="hero-eyebrow">2026 体育综合 346 · 备考指挥台</p>
+              <p class="hero-eyebrow">2026 体育综合 346 · 首日启动版</p>
               <h1 id="hero-title">体育考研<br><em>工作台</em></h1>
-              <p class="hero-lead">把计划校准，把今天写实。从库内真实资料出发，完成一次索引、一轮回忆、一道真题的复盘。</p>
-              <div class="hero-stats" aria-label="资料库实际文件统计">
-                <div class="hero-stat"><strong id="heroDiaryCount">54</strong><span>篇学习日记</span></div>
-                <div class="hero-stat"><strong id="heroFsrsCount">104</strong><span>条原始复习记录</span></div>
-                <div class="hero-stat"><strong id="heroQuestionCount">01</strong><span>道库内真题练习</span></div>
+              <p class="hero-lead">今天是备考第 1 天。先把三科路线看清楚，再完成 D1 的八篇笔记与八个自测点——从骨架开始，把长跑拆成今天。</p>
+              <div class="hero-stats" aria-label="首日备考概况">
+                <div class="hero-stat"><strong>3</strong><span>门核心科目</span></div>
+                <div class="hero-stat"><strong id="heroDaysLeft">190</strong><span>天后走进考场</span></div>
+                <div class="hero-stat"><strong id="heroQuestionCount">01</strong><span>道真题练习已就绪</span></div>
               </div>
-              <div class="hero-notice"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.2"/></svg><span id="heroFreshness">最新结构化日记停在 2026-07-28，记录已滞后 142 天。</span></div>
+              <div class="hero-notice"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 14h3"/></svg><span id="heroFreshness">首日坐标已锁定：2026-06-13 · D1 · 第一轮第 1 周。</span></div>
             </div>
             <div class="countdown-wrap">
-              <div class="countdown-card" aria-label="初试倒计时">
-                <div class="cd-top"><span>距考研初试</span><span class="cd-tag">北京时间</span></div>
-                <div class="cd-main"><strong id="countdownNumber">03</strong><span id="countdownUnit">天</span></div>
-                <div class="cd-date"><strong id="examDateText">2026.12.20 · 星期日</strong><span id="countdownNote">按日历日计算</span></div>
+              <div class="countdown-card" aria-label="从首日到初试的倒计时">
+                <div class="cd-top"><span>距离考研初试</span><span class="cd-tag">首日视角</span></div>
+                <div class="cd-main"><strong id="countdownNumber">190</strong><span id="countdownUnit">天</span></div>
+                <div class="cd-date"><strong id="examDateText">2026.12.20 · 星期日</strong><span id="countdownNote">从 D1 起算</span></div>
                 <div class="cd-divider"></div>
-                <div class="cd-phase"><span class="phase-dot" aria-hidden="true"></span><div><small id="cdPhaseSmall">按最新版计划日期表推算</small><strong id="cdPhase">应用期 · 冲刺巩固</strong></div></div>
+                <div class="cd-phase"><span class="phase-dot" aria-hidden="true"></span><div><small id="cdPhaseSmall">第 1 周 · D1 刚刚启程</small><strong id="cdPhase">第一轮 · 建骨架</strong></div></div>
               </div>
             </div>
           </div>
@@ -892,57 +967,83 @@
           <div class="section" style="margin-top:70px">
             <div class="section-heading">
               <div>
-                <p class="eyebrow-line"><span class="num">01</span>Overview · 备考总览</p>
-                <h2>先看真实记录，再谈进度</h2>
-                <p class="section-desc">这里把“原始记录”“计划时间轴”和“工作台建议”分开呈现。没有可靠回执的部分，就如实留成待补充。</p>
+                <p class="eyebrow-line"><span class="num">01</span>Day One · 首日总览</p>
+                <h2>第一天，先把起点和路线看清楚</h2>
+                <p class="section-desc">所有计数器从零开始。今天只完成 D1：读懂运动与骨骼肌，迈入竞技体育与运动训练，再用一张框架图和一组自测检验今天。</p>
               </div>
-              <div class="source-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M9 11h6M9 15h6"/></svg><span>来源：<code>日程/概念记忆状态.md</code>、<code>日程/日记/*.md</code>、<code>日程/346背诵计划.md</code></span></div>
+              <div class="source-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M9 11h6M9 15h6"/></svg><span>依据：<code>日程/_daily_plan_data.json</code> D1、<code>日程/346背诵计划.md</code> v7.0。</span></div>
             </div>
 
             <div class="progress-grid">
-              <article class="review-pulse" aria-label="原始概念复习记录">
-                <div class="card-head"><div><p class="card-kicker">原始复习记录</p><h3>概念记忆状态</h3></div><span class="status-chip is-muted">0 条已复习</span></div>
+              <article class="review-pulse" aria-label="首日任务完成度">
+                <div class="card-head"><div><p class="card-kicker">Day 01 · 今日启动</p><h3>从 0 开始，正好</h3></div><span class="status-chip is-muted" id="heroTodayBadge">待启程</span></div>
                 <div class="donut" aria-hidden="true">
-                  <svg viewBox="0 0 174 174"><circle class="donut-track" cx="87" cy="87" r="70"></circle><circle class="donut-value" cx="87" cy="87" r="70"></circle></svg>
-                  <div class="donut-center"><strong>0<span>%</span></strong><small>有复习日期</small></div>
+                  <svg viewBox="0 0 174 174"><circle class="donut-track" cx="87" cy="87" r="70"></circle><circle class="donut-value" id="overviewDonutValue" cx="87" cy="87" r="70"></circle></svg>
+                  <div class="donut-center"><strong><b id="overviewPercent">0</b><span>%</span></strong><small>今日任务</small></div>
                 </div>
-                <p class="pulse-count"><strong>0 / 104</strong> 条记录有 lastReview</p>
-                <ul class="legend-list" id="fsrsLegend" aria-label="各科原始记录数"></ul>
-                <p class="pulse-foot">原始文件中全部为 S=1、D=5、grade=null。它只说明尚无评分记录，不能换算成掌握度。</p>
+                <p class="pulse-count" id="overviewTaskCount"><strong>0 / 4</strong> 项已完成</p>
+                <ul class="legend-list" aria-label="首日新学篇数">
+                  <li><span class="legend-name"><i class="legend-dot" style="--legend-color:#D65A3A"></i>运动生理学 · 新学 4 篇</span><strong>D1</strong></li>
+                  <li><span class="legend-name"><i class="legend-dot" style="--legend-color:#167C78"></i>运动训练学 · 新学 4 篇</span><strong>D1</strong></li>
+                  <li><span class="legend-name"><i class="legend-dot" style="--legend-color:#4764C4"></i>学校体育学 · 第一轮总论</span><strong>W2</strong></li>
+                </ul>
+                <p class="pulse-foot">进度来自今天的实际勾选。每完成一项，圆环就前进一点；刷新后仍保留在本机。</p>
               </article>
 
-              <div class="subject-progress" id="subjectProgress" aria-label="三科可核实进度"></div>
+              <div class="subject-progress launch-board" aria-label="三科起跑线">
+                <article class="subject-progress-row" style="--subj:#D65A3A;--subj-soft:#FBE4DB;--subj-ink:#B54126">
+                  <div><div class="sp-title"><span class="sp-dot" aria-hidden="true"></span><h4>运动生理学</h4><span class="launch-tag">D1 启动</span></div><p class="launch-line">今日新学：肌纤维类型 · 肌肉酸痛 · 训练对肌纤维影响 · 运动单位募集</p><div class="sp-foot"><span>第一轮起点：<strong>骨骼肌与运动</strong></span><span>今日 <strong>4 篇 + 4 题</strong></span></div></div>
+                  <div class="sp-number"><strong>D1</strong><small>首次学习</small></div>
+                </article>
+                <article class="subject-progress-row" style="--subj:#167C78;--subj-soft:#DDF1EC;--subj-ink:#0F6864">
+                  <div><div class="sp-title"><span class="sp-dot" aria-hidden="true"></span><h4>运动训练学</h4><span class="launch-tag">D1 启动</span></div><p class="launch-line">今日新学：主要学科特征 · 竞技体育形成的基本动因 · 竞技体育的构成 · 基本特点</p><div class="sp-foot"><span>第一轮起点：<strong>竞技体育与运动训练</strong></span><span>今日 <strong>4 篇 + 4 题</strong></span></div></div>
+                  <div class="sp-number"><strong>D1</strong><small>首次学习</small></div>
+                </article>
+                <article class="subject-progress-row" style="--subj:#4764C4;--subj-soft:#E3E9FB;--subj-ink:#3650A5">
+                  <div><div class="sp-title"><span class="sp-dot" aria-hidden="true"></span><h4>学校体育学</h4><span class="launch-tag">W2 加入</span></div><p class="launch-line">第一轮主线：学校体育总论 · 课程论 · 教学论 · 课余体育 · 学校体育管理</p><div class="sp-foot"><span>首轮安排：<strong>总论（上）起步</strong></span><span>先备好专题地图</span></div></div>
+                  <div class="sp-number"><strong>W2</strong><small>首轮加入</small></div>
+                </article>
+                <div class="day-rule-note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg><span><strong>首日节奏：</strong>D1 先完成运动生理学 4 篇与运动训练学 4 篇，共 8 篇；每篇都走完“通读 → 画框架 → 自测”，数量不用加码，完成闭环最重要。</span></div>
+              </div>
             </div>
 
             <div class="overview-lower">
               <article class="phase-card" aria-labelledby="phaseHeading">
-                <div class="phase-top"><div><p class="card-kicker">近期目标 · 只按最新版日期表推算</p><h3 id="phaseHeading">应用期 · 冲刺巩固</h3></div><span class="week-pill" id="phaseWeek">第 11 周</span></div>
-                <p class="phase-desc" id="phaseDesc">按 v7.0 的阶段日期，当前处在应用期末段。以下是这一阶段列出的复习重点，不是已执行证明。</p>
-                <div class="goal-list" id="phaseGoals"></div>
-                <div class="calendar-progress">
-                  <div class="calendar-labels"><strong id="calendarLabel">应用期日历经过 76 / 79 天</strong><span>只表示时间经过，不代表完成量</span></div>
-                  <div class="calendar-track" role="progressbar" aria-label="当前阶段日历进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="96" id="calendarTrack"><span class="calendar-fill" id="calendarFill" style="width:96%"></span></div>
+                <div class="phase-top"><div><p class="card-kicker">首周路线 · 第一轮第 1 周</p><h3 id="phaseHeading">骨骼肌 + 力量基础</h3></div><span class="week-pill" id="phaseWeek">D1–D7</span></div>
+                <p class="phase-desc" id="phaseDesc">W1 从运动系统与训练入门开始。前两天先读懂骨骼肌与竞技体育，随后用通读、画图和自测把节奏跑顺。</p>
+                <div class="goal-list" id="phaseGoals">
+                  <div class="goal-item"><span class="goal-index">01</span><div><strong>D1–D2 · 运动与骨骼肌 / 竞技体育与运动训练</strong><span>每天通读 8 篇，先给知识找位置，再用自测检查是否真正理解。</span></div></div>
+                  <div class="goal-item"><span class="goal-index">02</span><div><strong>D3–D6 · 按日推进第一周新学</strong><span>每一篇都走“通读 → 画框架图 → 自测检验”，把当天问题留在本机笔记里。</span></div></div>
+                  <div class="goal-item"><span class="goal-index">03</span><div><strong>D7 · 第 1 周休息与回顾</strong><span>不赶新内容：做艾宾浩斯框架回顾与到期概念复习，为下一周留出余量。</span></div></div>
                 </div>
-                <p class="phase-caution"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.2"/></svg><span>日期走到这里，不等于前序轮次已经完成；工作台没有把任何计划节点擅自标成“已完成”。</span></p>
+                <div class="calendar-progress">
+                  <div class="calendar-labels"><strong id="calendarLabel">第一轮日历位置：D1 / 63 天</strong><span>只表示日历位置，不代表学习完成量</span></div>
+                  <div class="calendar-track" role="progressbar" aria-label="第一轮日历位置" aria-valuemin="0" aria-valuemax="100" aria-valuenow="2" id="calendarTrack"><span class="calendar-fill" id="calendarFill" style="width:2%"></span></div>
+                </div>
+                <p class="phase-caution"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.2"/></svg><span>第 1 天只需要完成今天的量。把注意力放在 D1 的 8 篇与 8 个检验点，不必提前背负后面的 62 天。</span></p>
               </article>
 
-              <article class="recent-card" aria-labelledby="recentHeading">
-                <p class="card-kicker">最新结构化学习日记</p>
-                <div class="recent-date-line"><strong id="recentDate">2026.07.28</strong><span class="stale-badge" id="staleBadge">快照时滞后 142 天</span></div>
-                <h3 class="recent-topic" id="recentHeading"><span id="recentDay">D46 · R1</span><span id="recentTopic">第八章 运动员战术能力及其训练</span></h3>
-                <div class="recent-metrics" aria-label="最新日记记录值">
-                  <div class="recent-metric"><strong>0 / 5</strong><small>完成度记录值</small></div>
-                  <div class="recent-metric"><strong>0 次</strong><small>复习次数</small></div>
-                  <div class="recent-metric"><strong>R1</strong><small>学习轮次</small></div>
+              <article class="recent-card first-day-why" aria-labelledby="recentHeading">
+                <p class="card-kicker">Why Today · 为什么先学这些</p>
+                <div class="recent-date-line"><strong>06.13</strong><span class="week-chip">第 1 天 · 星期六</span></div>
+                <h3 class="recent-topic" id="recentHeading"><span>D1 · 新学主题</span>运动与骨骼肌<br>竞技体育与运动训练</h3>
+                <div class="recent-metrics" aria-label="D1 学习规模">
+                  <div class="recent-metric"><strong>8 篇</strong><small>D1 通读</small></div>
+                  <div class="recent-metric"><strong>8 题</strong><small>D1 检验点</small></div>
+                  <div class="recent-metric"><strong>D7</strong><small>首周回顾</small></div>
                 </div>
-                <p class="recent-note">这是 <code>日程/日记/</code> 中日期最新的一篇；之后没有更晚的结构化日记。全部 54 篇的 completion、review_count、focus_score、review_score 记录值均为 0；0 也可能表示尚未填写，工作台不把它换算成掌握度。</p>
+                <p class="recent-note"><strong>先懂肌肉，再谈力量训练。</strong> 骨骼肌是运动生理学第一章，兴奋—收缩耦联是高频考点；竞技体育的构成与特点则是运动训练学的入门坐标。今天先把这两块基石放稳。</p>
               </article>
             </div>
 
-            <div class="milestone-card" aria-labelledby="milestoneHeading">
-              <div class="milestone-head"><div><h3 id="milestoneHeading">计划日期轴</h3><p>节点是否到达由今天计算；是否完成只认实际记录。</p></div><span class="version-stamp">口径 · 346背诵计划 v7.0</span></div>
-              <ol class="milestone-track" id="milestoneTrack"></ol>
-              <p class="milestone-note">实际日记确认 D1 为 2026-06-13；D46 为最新结构化记录。R1、R2、R3 的结束日期虽然已过，但库内没有对应的阶段完成回执，因此只显示“日期已过 · 完成待核实”。</p>
+            <div class="milestone-card d1-flow-card" aria-labelledby="flowHeading">
+              <div class="milestone-head"><div><h3 id="flowHeading">D1 学习闭环</h3><p>按当天计划走完四步，把“看过”变成“能回忆”。</p></div><span class="version-stamp">D1 · 8 篇 / 8 题</span></div>
+              <ol class="d1-flow">
+                <li class="flow-step"><span class="flow-num">01</span><div><strong>通读 8 篇</strong><p>运动生理学 4 篇 + 运动训练学 4 篇，先理解再记框架。</p></div></li>
+                <li class="flow-step"><span class="flow-num">02</span><div><strong>画框架图</strong><p>合上资料，把肌纤维、收缩与竞技体育的关系画出来。</p></div></li>
+                <li class="flow-step"><span class="flow-num">03</span><div><strong>完成 8 个自测点</strong><p>生理 4 题 + 训练 4 题，用闭卷提取检验阅读效果。</p></div></li>
+                <li class="flow-step"><span class="flow-num">04</span><div><strong>标记明日回顾</strong><p>把答不顺的关键词写进今日复盘，留给下一次间隔复习。</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -969,29 +1070,29 @@
             <div>
               <p class="eyebrow-line"><span class="num">03</span>Today · 今日学习</p>
               <h2 id="todayHeadingMain">把今天，变成可勾选的动作</h2>
-              <p class="section-desc">默认清单是工作台依据最新版计划的冲刺重点与现有资料生成的小步行动；你可以添加自己的任务。勾选、复盘和专注记录只保存在本机。</p>
+              <p class="section-desc">首日清单直接取自库内 D1 的真实安排：生理 4 篇、训练 4 篇，加上画框架与睡前自测。你可以添加自己的任务；勾选、复盘和专注记录只保存在本机。</p>
             </div>
-            <div class="source-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M9 11h6M9 15h6"/></svg><span>依据：<code>346背诵计划.md</code> 应用期「冲刺巩固」、<code>概念记忆状态.md</code> 与库内实际真题。</span></div>
+            <div class="source-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M9 11h6M9 15h6"/></svg><span>依据：<code>日程/_daily_plan_data.json</code> 的 D1 内容与检验要求；计时、自测与复盘从首日空白开始。</span></div>
           </div>
           <div class="today-grid">
             <article class="today-plan" aria-labelledby="todayDateHeading">
               <div class="today-head">
-                <div><p class="card-kicker">今日学习清单</p><h3 id="todayDateHeading">12 月 17 日 · 星期四</h3></div>
+                <div><p class="card-kicker">首日学习清单 · D1</p><h3 id="todayDateHeading">D1 · 6 月 13 日 · 星期六</h3></div>
                 <div class="today-progress" aria-label="今日任务完成度"><div class="mini-ring" id="todayRing" style="--p:0"><span id="todayPercent">0%</span></div><div class="today-fraction"><strong id="todayFraction">0 / 4</strong><small>已完成</small></div></div>
               </div>
-              <p class="plan-note">这些建议只用于今天的执行，不是库内历史完成记录。每一条都对应真实资料或明确可做的学习动作。</p>
+              <p class="plan-note">清单把今天的真实计划拆成四步。全部从空白开始，完成一项就勾一项；不要追求多做，先把当日闭环跑通。</p>
               <div class="task-summary"><span id="taskCount"><strong>0</strong> / 4 项已完成</span><span data-save-state>本机保存</span></div>
               <ul class="task-list" id="taskList" aria-label="今日任务"></ul>
               <form class="add-task" id="addTaskForm" autocomplete="off"><label class="sr-only" for="newTaskInput">添加自定义任务</label><input id="newTaskInput" type="text" maxlength="80" placeholder="添加自己的任务，按回车或点“添加”"><button type="submit">＋ 添加</button></form>
               <div class="daily-note">
-                <label class="note-label" for="dailyNote"><strong>今日学习记录 / 一句复盘</strong><small>自动保存到本机</small></label>
-                <textarea id="dailyNote" rows="4" maxlength="1200" placeholder="例如：今天最容易混淆的是……明天先补哪一个关键词……"></textarea>
+                <label class="note-label" for="dailyNote"><strong>D1 学习记录 / 一句复盘</strong><small>自动保存到本机</small></label>
+                <textarea id="dailyNote" rows="4" maxlength="1200" placeholder="例如：今天最难复述的是……明天先补哪一条机制……"></textarea>
                 <div class="note-foot"><span id="noteCount">0 / 1200 字</span><span data-save-state>等待记录</span></div>
               </div>
             </article>
 
             <article class="focus-card" aria-labelledby="focusHeading">
-              <div class="focus-head"><div><p class="focus-kicker">FOCUS TIMER · 本机计时</p><h3 id="focusHeading">给这一段时间<br>一个清晰的边界</h3></div><span class="focus-status" id="timerStatus" aria-live="polite">待开始</span></div>
+              <div class="focus-head"><div><p class="focus-kicker">FOCUS TIMER · 本机计时</p><h3 id="focusHeading">先专注 25 分钟<br>把第一篇读进去</h3></div><span class="focus-status" id="timerStatus" aria-live="polite">待开始</span></div>
               <div class="timer-face">
                 <svg viewBox="0 0 240 240" aria-hidden="true"><circle class="timer-track" cx="120" cy="120" r="104"></circle><circle class="timer-progress" id="timerProgress" cx="120" cy="120" r="104"></circle></svg>
                 <div class="timer-center"><strong id="timerDisplay">25:00</strong><span id="timerCaption">25 分钟 · 专注段</span></div>
@@ -1009,7 +1110,7 @@
             <div>
               <p class="eyebrow-line"><span class="num">04</span>Active Recall · 复习区</p>
               <h2 id="reviewHeading">先闭卷回忆，再翻开答案</h2>
-              <p class="section-desc">9 张自测卡精选自三科概念页。先说出答案，再按真实回忆程度评 1–4 档；网页沿用库内自测公式安排下一次复习，记录只存在本机，不会回写 Obsidian。</p>
+              <p class="section-desc">9 张自测卡精选自三科概念页。首日可从一题轻量摸底开始：先说出答案，再按真实回忆程度评 1–4 档；复习日期从 D1 起算，记录只存在本机，不会回写 Obsidian。</p>
             </div>
             <div class="source-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M9 11h6M9 15h6"/></svg><span>题干与答案据 <code>wiki/concepts/</code> 内 9 个主题页整理；间隔规则沿用 <code>今日背诵.md</code> 的四档评分公式。</span></div>
           </div>
@@ -1044,7 +1145,7 @@
               <div class="deck-stats"><div class="deck-stat"><strong id="reviewTested">0/9</strong><small>已自测</small></div><div class="deck-stat"><strong id="reviewToday">0</strong><small>今日已评</small></div><div class="deck-stat"><strong id="reviewTotal">0</strong><small>累计评分</small></div></div>
               <div class="filter-tabs" id="filterTabs" role="group" aria-label="按科目筛选"><button class="filter-btn is-active" type="button" data-filter="all">全部 9</button><button class="filter-btn" type="button" data-filter="physiology">生理 3</button><button class="filter-btn" type="button" data-filter="training">训练 3</button><button class="filter-btn" type="button" data-filter="school">学体 3</button></div>
               <div class="deck-list" id="deckList" aria-label="精选自测卡"></div>
-              <div class="raw-status"><h4>原始库状态 · 只读核对</h4><p><strong>104 条</strong>原始记录，<strong>0 条</strong>有 lastReview，仅 <strong>102 个</strong>不同名称。右侧评分是你在本机的独立练习记录，原始库状态保持不变。</p></div>
+              <div class="raw-status"><h4>首日自测状态 · 从零开始</h4><p>精选卡组 <strong>0 / 9</strong> 已测，原始概念记录 <strong>0 / 104</strong> 有复习日期。右侧评分是你在本机的独立练习记录，不会改写原始库状态。</p></div>
             </aside>
           </div>
         </section>
@@ -1054,7 +1155,7 @@
             <div>
               <p class="eyebrow-line"><span class="num">05</span>Past Paper · 真题练习</p>
               <h2 id="drillHeading">一道真题，留下一次真实输出</h2>
-              <p class="section-desc">这里只列库内 <code>真题练习/</code> 目录实际存在的题目。先闭卷写提纲，再展开参考脉络，自评并记录复盘；网页不替你打考试分数。</p>
+              <p class="section-desc">首日先做一次闭卷摸底：库内 <code>真题练习/</code> 实际有 1 道题，先凭已有知识写提纲，再展开参考脉络、自评并留下复盘。网页不替你打考试分数。</p>
             </div>
             <div class="source-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M9 11h6M9 15h6"/></svg><span>实存题目：<code>真题练习/</code> 仅 1 篇；未另注年份、院校或官方分值。</span></div>
           </div>
@@ -1095,76 +1196,63 @@
           </div>
         </section>
 
-        <section class="section" id="audit" aria-labelledby="auditHeading">
+        <section class="section" id="plan" aria-labelledby="planHeading">
           <div class="section-heading">
             <div>
-              <p class="eyebrow-line"><span class="num">06</span>Source Notes · 口径核验</p>
-              <h2 id="auditHeading">资料有冲突时，工作台选择可追溯</h2>
-              <p class="section-desc">以下是快照日 2026-12-17 对本地库的相对路径核验。统计以实际文件为准；文档自述、旧计划和看不清的状态，都不会被悄悄改写成“已完成”。</p>
+              <p class="eyebrow-line"><span class="num">06</span>Roadmap · 备考计划表</p>
+              <h2 id="planHeading">一张表，看清从现在到初试怎么走</h2>
+              <p class="section-desc">先看四阶段的大方向，再拆到第一轮的九周。首日只负责 W1 的 D1，其余每一行都是接下来的路线，而不是今天必须做完的任务。</p>
             </div>
-            <div class="source-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.6 3.3 7.7 8 9 4.7-1.3 8-4.4 8-9V6z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg><span>核验对象：计划笔记、日记 frontmatter、概念状态块与目录实存文件。未复制原始笔记正文。</span></div>
+            <div class="source-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2.5v3M16 2.5v3M3 9h18"/></svg><span>路线依据：<code>日程/346背诵计划.md</code> v7.0 的阶段日期、周度概览与复习方法；当前锁定 D1。</span></div>
           </div>
 
-          <div class="audit-manifesto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.6 3.3 7.7 8 9 4.7-1.3 8-4.4 8-9V6z"/><path d="M12 8v5M12 16.5v.2"/></svg><div><strong>口径原则：</strong>日历只回答“现在走到哪一天”；实际日记与概念状态只回答“库内记录了什么”；二者都不足以证明“已经学会了”。因此页面将计划推算、记录值与待补充信息明确分开。</div></div>
+          <div class="plan-shell">
+            <div class="route-grid" id="phaseRoute" aria-label="四个备考阶段"></div>
 
-          <article class="audit-card" aria-labelledby="planConflictHeading">
-            <div class="audit-card-head"><span class="audit-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.8 20h18.4z"/><path d="M12 9v5M12 17v.2"/></svg></span><div><h3 id="planConflictHeading">计划口径对照：同一场考试，至少三种时间表</h3><p>各笔记的 frontmatter、正文与版本标注时间不同，且有同一篇内自相矛盾的情况。</p></div></div>
-            <div class="table-scroll">
-              <table class="audit-table">
-                <thead><tr><th>来源文件 / 口径信号</th><th>D1</th><th>第一轮结束</th><th>第二轮结束</th><th>第三轮结束</th><th>应用期</th><th>本次采用判断</th></tr></thead>
-                <tbody>
-                  <tr><td><span class="file-name">日程/346背诵计划.md</span><span class="version-note">v7.0 · 正文更新 2026-06-22 · 文件时间 2026-07-14</span></td><td>6/13</td><td><strong>8/14</strong></td><td><strong>9/26</strong></td><td><strong>10/2</strong></td><td>10/3–12/20</td><td><span class="adopt-tag">时间轴采用其明细章节与里程碑</span></td></tr>
-                  <tr><td><span class="file-name">日程/2026考研全年计划.md</span><span class="version-note">正文标注最后更新 2026-06-21</span></td><td>6/13</td><td>8/7</td><td>10/1</td><td>10/7</td><td>10/8–12/20</td><td><span class="old-tag">早于 v7.0 的旧口径</span></td></tr>
-                  <tr><td><span class="file-name">日程/仪表盘.md</span><span class="version-note">frontmatter updated 2026-05-22</span></td><td>里程碑 6/13；周表写 6/1 启动</td><td>8/7</td><td>10/1</td><td>10/7</td><td>未列明</td><td><span class="old-tag">旧版；篇内启动日不一致</span></td></tr>
-                  <tr><td><span class="file-name">日程/体育综合346进度.md</span><span class="version-note">frontmatter updated 2026-05-31</span></td><td>开头提 6/13；里程碑与周表写 6/2</td><td>7/27</td><td>8/27</td><td>9/13</td><td>9/13–12/20</td><td><span class="old-tag">旧版；篇内起点不一致</span></td></tr>
-                  <tr><td><span class="file-name">日程/今日背诵.md</span><span class="version-note">无 updated；代码写起点 2026-06-13</span></td><td>代码 6/13；提示文案 6/1</td><td>按 D56 判定结束</td><td>未提供</td><td>未提供</td><td>未提供</td><td><span class="old-tag">旧版片段，仅核对；不用于推算</span></td></tr>
-                </tbody>
-              </table>
-            </div>
-            <div class="verdict"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg><span><strong>采用结论：</strong>最新版 v7.0 的明细章节与里程碑均指向 6/13 → 8/14 → 9/26 → 10/2 → 10/3 应用期，实际日记的 D1=6/13、D46=7/28 也与其起点一致，所以页面只用它计算“阶段时间表”。但该篇开头的时间线示意图仍写 8/7、10/1、10/7，属于篇内冲突；故所有阶段完成情况继续标为待核实。</span></div>
-          </article>
-
-          <div class="audit-two-col">
-            <article class="audit-card" aria-labelledby="inventoryHeading">
-              <div class="audit-card-head"><span class="audit-badge is-teal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v13H4zM8 3v6M16 3v6"/><path d="M8 12h2M14 12h2M8 16h2M14 16h2"/></svg></span><div><h3 id="inventoryHeading">实际文件 vs 文档自述</h3><p>计数范围限定在仓库内可直接看到的文件，不用缓存、插件结果或计划目标替代。</p></div></div>
-              <div class="table-scroll">
-                <table class="audit-table is-compact">
-                  <thead><tr><th>目录 / 口径</th><th>实际文件</th><th>文档自述或备注</th><th>判断</th></tr></thead>
-                  <tbody>
-                    <tr><td><code>wiki/concepts/*.md</code></td><td><span class="actual-num">436</span></td><td class="claim-muted">overview 与 index 页脚：422</td><td><span class="mismatch">以实存为准</span></td></tr>
-                    <tr><td><code>wiki/sources/*.md</code></td><td><span class="actual-num">232</span></td><td class="claim-muted">overview 与 index 页脚：229</td><td><span class="mismatch">以实存为准</span></td></tr>
-                    <tr><td><code>wiki/synthesis/*.md</code></td><td><span class="actual-num">10</span></td><td class="claim-muted">overview：11；index 页脚：10</td><td><span class="mismatch">自述互相不一致</span></td></tr>
-                    <tr><td><code>wiki/entities/*.md</code></td><td><span class="actual-num">5</span></td><td class="claim-muted">overview 与 index 页脚：5</td><td><span class="match">一致</span></td></tr>
-                    <tr><td><code>wiki/</code> 全部 Markdown</td><td><span class="actual-num">692</span></td><td class="claim-muted">概念 436 + 来源 232 + 实体 5 + 合成 10 + 模板 4 + 根目录 5</td><td><span class="match">实存</span></td></tr>
-                    <tr><td><code>体育综合346/</code></td><td><span class="actual-num">0</span></td><td class="claim-muted">计划文本出现 349、353、603 等笔记量口径</td><td><span class="mismatch">空目录，无法验证</span></td></tr>
-                    <tr><td><code>真题练习/*.md</code></td><td><span class="actual-num">1</span></td><td class="claim-muted">本页只列这 1 篇实际题目</td><td><span class="match">一致</span></td></tr>
-                  </tbody>
+            <article class="plan-table-card" aria-labelledby="firstRoundHeading">
+              <div class="plan-table-head">
+                <div><h3 id="firstRoundHeading">第一轮 · 九周周计划</h3><p>把第一轮的 63 天摊开看。橙色行是今天所在的 W1；后面八周先知道方向，不必提前焦虑。</p></div>
+                <div class="plan-legend" aria-label="学科颜色图例"><span><i style="--legend:#D65A3A"></i>运动生理学</span><span><i style="--legend:#167C78"></i>运动训练学</span><span><i style="--legend:#4764C4"></i>学校体育学</span></div>
+              </div>
+              <div class="plan-table-wrap">
+                <table class="plan-table">
+                  <caption class="sr-only">按最新版背诵计划 v7.0 编排的第一轮九周计划，当前第 1 周</caption>
+                  <thead><tr><th scope="col">周次</th><th scope="col">日期 / 学习日</th><th scope="col">运动生理学</th><th scope="col">运动训练学</th><th scope="col">学校体育学</th><th scope="col">休息 / 节奏</th></tr></thead>
+                  <tbody id="firstRoundBody"></tbody>
                 </table>
               </div>
+              <p class="plan-table-note"><strong>周节奏：</strong>每周日休息，只做艾宾浩斯框架回顾与概念复习；每天新学后立即自测，再按间隔节点回看。当前第 1 周结束于 06.19，首轮计划结束于 08.14。</p>
             </article>
 
-            <div class="gap-stack">
-              <article class="audit-card" aria-labelledby="fsrsGapHeading">
-                <div class="audit-card-head"><span class="audit-badge is-blue"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="15" height="18" rx="3"/><path d="M8 8h7M8 12h5M8 16h3"/></svg></span><div><h3 id="fsrsGapHeading">概念复习状态：数量与可定位性有缺口</h3><p>来源：<code>日程/概念记忆状态.md</code> 的 FSRS JSON 区块，实读而非按计划推算。</p></div></div>
-                <div class="gap-big"><strong>104 条</strong><span>原始记录 · 102 个不同名称</span></div>
-                <div class="gap-facts"><div class="gap-fact"><strong>0 条</strong>有 lastReview 日期</div><div class="gap-fact"><strong>59 条</strong>可匹配同名 wiki/concepts 文件</div><div class="gap-fact"><strong>45 条</strong>未找到同名概念页</div><div class="gap-fact"><strong>2 个</strong>名称重复，各出现 2 次</div></div>
-                <p class="gap-copy">分科实存为：运动生理学 <strong>62</strong> 条、运动训练学 <strong>2</strong> 条、学校体育学 <strong>40</strong> 条（其中 38 个不同名称）。计划文本写的是 114 个概念，和实际状态块不一致；本页所有统计以 <strong>104 条</strong>原始记录为准。</p>
-                <p class="gap-copy">全部记录的 S=1、D=5、grade=null、framework=null。45 条未匹配记录意味着原有链接可能落到不存在的同名页；不能把记录数当作“已建卡片数”或“已掌握数”。</p>
-                <details class="dup-detail"><summary>查看 2 个重复名称</summary><ul><li><code>1.体育课程改革发展趋势 (2008、2017、2019)</code></li><li><code>2.体育课程内容选择标准 (2005、2009、2015)</code></li></ul></details>
+            <div class="plan-notes-grid">
+              <article class="plan-note-card" aria-labelledby="dailyMethodHeading">
+                <h3 id="dailyMethodHeading">每天怎么学，才不算白学</h3>
+                <p>把输入、提取和间隔复习放进同一个日常循环。</p>
+                <div class="method-list">
+                  <div class="method-item"><span class="method-no">01</span><div><strong>新学：通读 → 画框架图 → 自测检验</strong><span>先理解当天篇目，再合上资料画结构，最后用自测找出漏洞。</span></div></div>
+                  <div class="method-item"><span class="method-no">02</span><div><strong>框架回顾：D1 / D2 / D4 / D7 / D15 / D30</strong><span>当天先自测，之后在间隔节点回看章节整体脉络；休息日集中完成回顾。</span></div></div>
+                  <div class="method-item"><span class="method-no">03</span><div><strong>概念自测：主动回忆，再评分</strong><span>先闭卷说出要点，再按真实回忆程度评分，让下一次复习有依据。</span></div></div>
+                </div>
               </article>
 
-              <article class="audit-card" aria-labelledby="diaryGapHeading">
-                <div class="audit-card-head"><span class="audit-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg></span><div><h3 id="diaryGapHeading">学习日记：有学习主题，没有完成回执</h3><p>口径：只统计 <code>日程/日记/*.md</code> 的 frontmatter；不把 outputs 中按天命名的生成稿当作完成记录。</p></div></div>
-                <div class="gap-big"><strong>54 篇</strong><span>2026-05-13 至 2026-07-28</span></div>
-                <div class="gap-facts"><div class="gap-fact"><strong>30 篇</strong>在 6/13 重启口径之后，覆盖 D1–D46 中的 30 个学习日编号</div><div class="gap-fact"><strong>4 项 × 54 篇</strong>completion、review_count、focus_score、review_score 全为 0</div><div class="gap-fact"><strong>D46</strong>最新日记 study_day；日期 2026-07-28</div><div class="gap-fact"><strong>142 天</strong>快照日与最新结构化日记的日历差</div></div>
-                <p class="gap-copy">没有更晚的日记，就无法确认后续是否学习、是否完成第二轮/第三轮，也无法生成三科各自的完成率。页面因此把分科学习进度、掌握度与薄弱概念标为<strong>待补充</strong>；只展示可复核的记录值与缺口。</p>
-                <span class="gap-warning">记录滞后提示 · 打开页面时倒计时与滞后天数按当天重算</span>
+              <article class="plan-note-card" aria-labelledby="planRuleHeading">
+                <h3 id="planRuleHeading">这张表怎么用</h3>
+                <p>计划是路线图，不是完成证明；首日版把两者分开。</p>
+                <ul class="plan-truth-list">
+                  <li><strong>锁定首日视角：</strong>页面日期停在 2026-06-13 · D1，倒计时从这一天到 2026-12-20 共 190 天，不随系统日期跳走。</li>
+                  <li><strong>当前只看 W1：</strong>今天先完成 D1 的 8 篇、框架图和 8 个自测点；其余周次是后续导航。</li>
+                  <li><strong>真实进度由你留下：</strong>勾选清单、专注计时、主动回忆评分与真题复盘从零保存在本机；新的首日存储不会带入旧记录。</li>
+                </ul>
+                <details class="provenance">
+                  <summary>编排依据与版本说明</summary>
+                  <p>D1 的篇目、学习方法与“生理 4 题 + 训练 4 题”取自库内每日计划数据；四阶段日期与第一轮 W1–W9 周度主题取自 <code>346背诵计划.md</code> v7.0 的明细章节、周度概览和里程碑。旧计划笔记中的其他起止日期未混入本表，避免把不同版本拼成一条路线。</p>
+                </details>
               </article>
             </div>
           </div>
         </section>
 
-        <footer class="site-footer"><span><strong>体育考研工作台</strong> · 资料快照 2026-12-17 · 静态离线页面</span><span>无第三方依赖 · 无外部请求 · 原始笔记与个人文件未打包</span></footer>
+        <footer class="site-footer"><span><strong>体育考研工作台</strong> · 首日启动版 · D1 2026-06-13 · 静态离线页面</span><span>无第三方依赖 · 无外部请求 · 原始笔记与个人文件未打包</span></footer>
       </div>
     </main>
   </div>
@@ -1185,9 +1273,9 @@
 
   <script>
     'use strict';
-    const VAULT_DATA = {"meta":{"title":"体育考研工作台","auditDate":"2026-12-17","timezone":"Asia/Shanghai","examDate":"2026-12-20","planVersion":"v7.0","planLabelDate":"2026-06-22","planFileMtime":"2026-07-14"},"diary":{"total":54,"firstDate":"2026-05-13","latestDate":"2026-07-28","latestDay":46,"latestTopic":"第八章 运动员战术能力及其训练","sinceRestart":30,"latestRound":1,"allCompletionZero":true,"allReviewZero":true,"allFocusZero":true,"allReviewScoreZero":true,"currentStudyDays":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,27,30,32,40,46],"subjectCounts":{"运动生理学":10,"体育综合346":44}},"fsrs":{"total":104,"unique":102,"reviewed":0,"duplicates":[{"name":"1.体育课程改革发展趋势 (2008、2017、2019)","count":2},{"name":"2.体育课程内容选择标准 (2005、2009、2015)","count":2}],"matched":59,"missing":45,"subjects":[{"name":"运动生理学","entries":62,"unique":62,"matched":59,"reviewed":0,"color":"#D65A3A"},{"name":"运动训练学","entries":2,"unique":2,"matched":0,"reviewed":0,"color":"#167C78"},{"name":"学校体育学","entries":40,"unique":38,"matched":0,"reviewed":0,"color":"#4764C4"}]},"actual":{"wikiConcepts":436,"wikiSources":232,"wikiEntities":5,"wikiSynthesis":10,"wikiTemplates":4,"wikiRootMd":5,"wikiAllMd":692,"sports346Files":0,"realQuestionFiles":1},"subjects":[{"name":"运动生理学","short":"生理","code":"01","color":"#D65A3A","soft":"#FBE4DB","desc":"从骨骼肌、能量供应到心肺与神经调控，理解人体对运动的反应与适应。","id":"physiology","inventoryTotal":113,"related":[{"name":"骨骼肌与运动","count":17},{"name":"代谢与供能","count":15},{"name":"血液与循环","count":11},{"name":"有氧/无氧工作能力","count":18},{"name":"神经系统与感觉","count":17},{"name":"内分泌系统","count":5},{"name":"运动时机能变化","count":17},{"name":"运动时机体机能状态变化","count":5},{"name":"环境与训练","count":5},{"name":"特殊人群","count":2},{"name":"运动生理学","count":1}],"primary":[{"name":"有氧/无氧工作能力","count":18},{"name":"骨骼肌与运动","count":17},{"name":"神经系统与感觉","count":17},{"name":"代谢与供能","count":15}],"topics":[{"index":"01","title":"骨骼肌与运动","kicker":"收缩与募集","tagline":"从电兴奋到肌丝滑行，再到运动单位募集。","tags":["兴奋收缩耦联","骨骼肌收缩","运动单位","肌纤维类型"]},{"index":"02","title":"代谢与供能","kicker":"能量供应","tagline":"三条供能系统如何为不同强度的运动供能。","tags":["三大供能系统","磷酸原供能","糖酵解","有氧氧化"]},{"index":"03","title":"血液与循环","kicker":"泵血与运输","tagline":"心脏泵血、氧运输与血液指标。","tags":["心动周期","每搏输出量","心输出量","血红蛋白"]},{"index":"04","title":"有氧 / 无氧能力","kicker":"摄氧与阈值","tagline":"有氧能力的上限、拐点及训练强度锚点。","tags":["最大摄氧量","乳酸阈","无氧阈","通气阈"]},{"index":"05","title":"神经与感觉","kicker":"感受与姿势","tagline":"本体感受器如何参与姿势与运动控制。","tags":["肌梭","腱梭","状态反射","本体感觉"]},{"index":"06","title":"内分泌调节","kicker":"激素与适应","tagline":"训练应激中的内分泌调节线索。","tags":["睾酮","皮质醇","儿茶酚胺","促红细胞生成素"]},{"index":"07","title":"机能变化与恢复","kicker":"从赛前到恢复","tagline":"赛前状态、极点、疲劳、超量恢复与进入工作状态。","tags":["赛前状态","极点","超量恢复","运动性疲劳"]},{"index":"08","title":"环境与特殊人群","kicker":"适应与差异","tagline":"高原、冷热环境与儿童少年等特殊人群。","tags":["高原习服","热习服","冷习服","儿童少年生长发育"]}]},{"name":"运动训练学","short":"训练","code":"02","color":"#167C78","soft":"#DDF1EC","desc":"围绕竞技能力、训练原则、方法、负荷与计划，把理论落到训练安排。","id":"training","inventoryTotal":131,"related":[{"name":"运动训练学","count":88},{"name":"身体素质","count":29},{"name":"力量训练","count":14}],"primary":[{"name":"运动训练学","count":88},{"name":"身体素质","count":29},{"name":"力量训练","count":14}],"topics":[{"index":"01","title":"竞技能力与成绩","kicker":"模型与结构","tagline":"从木桶补短、积木代偿到双子复合模型。","tags":["竞技能力","运动成绩","木桶理论","积木模型","双子模型"]},{"index":"02","title":"训练原则","kicker":"协同原则群","tagline":"新版教材中的协同原则，注意概念之间的关系。","tags":["适宜负荷与适时恢复协同训练原则","专项竞技需要与基础运动能力协同训练原则","系统持续与周期安排协同训练原则","导向激励与健康保障协同训练原则"]},{"index":"03","title":"方法与手段","kicker":"怎么练","tagline":"按负荷、间歇与组织形式区分常用训练方法。","tags":["间歇训练法","重复训练法","持续训练法","比赛训练法","运动感觉训练法"]},{"index":"04","title":"负荷与训练安排","kicker":"从一节课到多年","tagline":"训练负荷、课的结构、多年过程、赛前与状态诊断。","tags":["训练负荷","训练课的结构","全程性多年训练过程","赛前训练","状态诊断"]},{"index":"05","title":"身体素质","kicker":"体能六维","tagline":"力量、速度、耐力、柔韧、灵敏与协调。","tags":["力量","速度","耐力","柔韧素质","灵敏素质","协调能力"]},{"index":"06","title":"力量训练","kicker":"方法与变量","tagline":"负荷控制、典型方法与爆发力训练手段。","tags":["力量训练","重复力量训练法","核心力量训练","超等长训练法","金字塔训练法","FITT-VP原则"]}]},{"name":"学校体育学","short":"学体","code":"03","color":"#4764C4","soft":"#E3E9FB","desc":"从总论、课程、教学到教师与管理，搭建学校体育的育人与教学框架。","id":"school","inventoryTotal":27,"related":[{"name":"学校体育学","count":27}],"primary":[{"name":"学校体育学","count":27}],"topics":[{"index":"01","title":"学校体育总论","kicker":"功能与目标","tagline":"学校体育、四大功能、目标体系与终身体育。","tags":["学校体育","学校体育四大功能","学校体育目标体系","终身体育","社区体育"]},{"index":"02","title":"课程与改革","kicker":"课程 · 政策 · 素养","tagline":"课程编制、核心素养、五育融合与体教融合。","tags":["体育课程","体育课程编制","核心素养","五育融合","体教融合","课程思政","跨学科主题教育"]},{"index":"03","title":"教学与原则","kicker":"教与学的关系","tagline":"体育教学基本理论、六大原则与学生主体。","tags":["体育教学","体育教学六大原则","学生主体性原则","分组教学"]},{"index":"04","title":"教学方法与设计","kicker":"从目标到教案","tagline":"五类教学方法、目标层次与设计程序。","tags":["体育教学方法","体育教学目标层次","体育教学设计程序"]},{"index":"05","title":"评价与教师","kicker":"评什么 · 谁来教","tagline":"三类教学评价、体育教师职责与体育品德。","tags":["体育教学评价三类型","体育教师","体育教师基本职责","体育品德"]},{"index":"06","title":"课余体育与管理","kicker":"课堂之外","tagline":"课余体育、学校体育管理与育人环境。","tags":["课余体育","课余体育特点与功能","学校体育管理","学校体育环境"]}]}],"concepts":{"兴奋收缩耦联":{"name":"兴奋收缩耦联","subject":"运动生理学","subjectId":"physiology","category":"骨骼肌与运动","summary":"以肌细胞膜电变化为特征的兴奋过程和以肌丝滑行为基础的收缩过程之间的中间过程，教材明确分为三个主要步骤。","source":"wiki/concepts/兴奋收缩耦联.md"},"骨骼肌收缩":{"name":"骨骼肌收缩","subject":"运动生理学","subjectId":"physiology","category":"骨骼肌与运动","summary":"骨骼肌收缩是指骨骼肌在受到神经冲动刺激后，通过兴奋-收缩耦联和肌丝滑行机制产生张力或缩短的生理过程，是人体产生运动和维持姿势的基础。","source":"wiki/concepts/骨骼肌收缩.md"},"运动单位":{"name":"运动单位","subject":"运动生理学","subjectId":"physiology","category":"骨骼肌与运动","summary":"运动单位是指一个α运动神经元及其所支配的全部骨骼肌纤维所构成的功能单位，是骨骼肌收缩的最小功能单元。运动单位募集是指骨骼肌力量增加时激活更多运动单位的现象。","source":"wiki/concepts/运动单位.md"},"肌纤维类型":{"name":"肌纤维类型","subject":"运动生理学","subjectId":"physiology","category":"骨骼肌与运动","summary":"肌纤维类型是指根据骨骼肌纤维的形态、代谢和机能特征进行分类，主要分为慢肌纤维（I型）和快肌纤维（II型），两类纤维在运动中的动员顺序和适应能力存在显著差异。","source":"wiki/concepts/肌纤维类型.md"},"三大供能系统":{"name":"三大供能系统","subject":"运动生理学","subjectId":"physiology","category":"代谢与供能","summary":"人体在各种运动中所需要的能量分别由三种不同的能源系统供给，即磷酸原系统、酵解能系统和氧化能系统。","source":"wiki/concepts/三大供能系统.md"},"磷酸原供能":{"name":"磷酸原供能","subject":"运动生理学","subjectId":"physiology","category":"代谢与供能","summary":"磷酸原供能系统是肌肉在极量运动中由ATP直接分解供能、通过CP在肌酸激酶作用下再合成ATP的迅速供能系统，维持运动时间约6-8秒，是不可替代的迅速能源。","source":"wiki/concepts/磷酸原供能.md"},"糖酵解":{"name":"糖酵解","subject":"运动生理学","subjectId":"physiology","category":"代谢与供能","summary":"糖酵解是指运动中骨骼肌糖原或葡萄糖在无氧条件下通过酵解酶催化酵解，生成乳酸并快速释放少量ATP供肌肉利用的能源系统。","source":"wiki/concepts/糖酵解.md"},"有氧氧化":{"name":"有氧氧化","subject":"运动生理学","subjectId":"physiology","category":"代谢与供能","summary":"有氧氧化是指在氧气供应充足条件下，糖、脂肪、蛋白质等能源物质被彻底氧化分解为CO₂和H₂O，并释放大量ATP的代谢供能过程，是长时间低-中强度运动的主要供能方式。","source":"wiki/concepts/有氧氧化.md"},"心动周期":{"name":"心动周期","subject":"运动生理学","subjectId":"physiology","category":"血液与循环","summary":"心脏一次收缩和舒张所构成的机械活动周期，是分析心脏泵血功能的基本时间单位。","source":"wiki/concepts/心动周期.md"},"每搏输出量":{"name":"每搏输出量","subject":"运动生理学","subjectId":"physiology","category":"血液与循环","summary":"心脏每次搏动从左心室射入主动脉的血量，是心输出量的决定因素之一。","source":"wiki/concepts/每搏输出量.md"},"心输出量":{"name":"心输出量","subject":"运动生理学","subjectId":"physiology","category":"有氧/无氧工作能力","summary":"心输出量是指每分钟一侧心室射入动脉的血液总量，等于每搏输出量与心率的乘积，是反映心脏泵血功能的核心指标。","source":"wiki/concepts/心输出量.md"},"血红蛋白":{"name":"血红蛋白","subject":"运动生理学","subjectId":"physiology","category":"有氧/无氧工作能力","summary":"血红蛋白是红细胞中的含铁蛋白质，是运输O₂和CO₂的核心载体，同时具有缓冲血液酸碱度的功能，是评定运动员机能状态和训练水平的关键指标。","source":"wiki/concepts/血红蛋白.md"},"最大摄氧量":{"name":"最大摄氧量","subject":"运动生理学","subjectId":"physiology","category":"有氧/无氧工作能力","summary":"人体在进行有大量肌群参加的长时期剧烈运动中，当心肺功能和肌肉利用氧的能力达到人体极限水平时，单位时间内所能摄取的最大氧量。","source":"wiki/concepts/最大摄氧量.md"},"乳酸阈":{"name":"乳酸阈","subject":"运动生理学","subjectId":"physiology","category":"有氧/无氧工作能力","summary":"递增负荷运动中，血乳酸浓度急剧增加的拐点，反映有氧→无氧代谢的临界点。","source":"wiki/concepts/乳酸阈.md"},"无氧阈":{"name":"无氧阈","subject":"运动生理学","subjectId":"physiology","category":"有氧/无氧工作能力","summary":"运动强度递增过程中，有氧代谢供能开始向无氧代谢供能过渡的临界点，是比乳酸阈更上位的理论概念。","source":"wiki/concepts/无氧阈.md"},"通气阈":{"name":"通气阈","subject":"运动生理学","subjectId":"physiology","category":"有氧/无氧工作能力","summary":"递增负荷运动中肺通气量非线性增加的转折点，与乳酸阈和无氧阈密切对应。","source":"wiki/concepts/通气阈.md"},"肌梭":{"name":"肌梭","subject":"运动生理学","subjectId":"physiology","category":"神经系统与感觉","summary":"① 结构：肌梭是肌肉中的一种梭形感受器，位于肌纤维之间并与肌纤维平行排列。","source":"wiki/concepts/肌梭.md"},"腱梭":{"name":"腱梭","subject":"运动生理学","subjectId":"physiology","category":"神经系统与感觉","summary":"① 结构：腱梭分布在肌腱胶原纤维之间的一种张力感受器，与梭外肌纤维串联。","source":"wiki/concepts/腱梭.md"},"状态反射":{"name":"状态反射","subject":"运动生理学","subjectId":"physiology","category":"神经系统与感觉","summary":"状态反射是指头部空间位置改变时，反射性地引起四肢肌张力重新调整的反射活动，由迷路紧张反射和颈紧张反射两部分组成，属于脑干控制的姿势反射。","source":"wiki/concepts/状态反射.md"},"本体感觉":{"name":"本体感觉","subject":"运动生理学","subjectId":"physiology","category":"神经系统与感觉","summary":"本体感觉是指分布在肌肉、肌腱和关节囊中的肌梭与腱梭等本体感受器受到刺激后，产生的躯体各部位相对位置和状态的感觉，也称为运动觉，是运动控制和技能形成的关键感觉基础。","source":"wiki/concepts/本体感觉.md"},"睾酮":{"name":"睾酮","subject":"运动生理学","subjectId":"physiology","category":"内分泌系统","summary":"睾酮是人体内分泌系统的重要激素，在运动训练中发挥关键的调节作用。","source":"wiki/concepts/睾酮.md"},"皮质醇":{"name":"皮质醇","subject":"运动生理学","subjectId":"physiology","category":"内分泌系统","summary":"皮质醇是人体内分泌系统的重要激素，在运动训练中发挥关键的调节作用。","source":"wiki/concepts/皮质醇.md"},"儿茶酚胺":{"name":"儿茶酚胺","subject":"运动生理学","subjectId":"physiology","category":"内分泌系统","summary":"儿茶酚胺是指含有儿茶酚结构与胺基的生物活性物质，主要包括肾上腺素、去甲肾上腺素和多巴胺，由肾上腺髓质和交感神经节后纤维合成释放，是应激状态下调节心血管活动、代谢水平和神经传导的关键单胺类物质。","source":"wiki/concepts/儿茶酚胺.md"},"促红细胞生成素":{"name":"促红细胞生成素","subject":"运动生理学","subjectId":"physiology","category":"内分泌系统","summary":"促红细胞生成素（EPO）是一种主要促进红细胞生成、维持血液中红细胞和血红蛋白数量的激素，在运动训练中可作为耐力运动员机能状态评价和预测指标。","source":"wiki/concepts/促红细胞生成素.md"},"赛前状态":{"name":"赛前状态","subject":"运动生理学","subjectId":"physiology","category":"运动时机能变化","summary":"赛前状态(pre-competition state)是指在参加正式比赛或训练前，人体某些器官、系统产生的一系列条件反射性机能变化，可出现在比赛前数天、数小时或数分钟，越临近比赛表现越明显。","source":"wiki/concepts/赛前状态.md"},"极点":{"name":"极点","subject":"运动生理学","subjectId":"physiology","category":"运动时机体机能状态变化","summary":"极点是人体在进入工作状态过程中，因内脏器官的机能水平不能满足运动器官需要而出现的暂时性生理机能失衡现象。","source":"wiki/concepts/极点.md"},"超量恢复":{"name":"超量恢复","subject":"运动生理学","subjectId":"physiology","category":"运动时机体机能状态变化","summary":"超量恢复是指运动时消耗的能源物质及各器官、系统的机能恢复得超过原有水平的现象，保持一段时间后又回到原有水平，是运动训练产生适应和运动能力提升的生理学基础。","source":"wiki/concepts/超量恢复.md"},"运动性疲劳":{"name":"运动性疲劳","subject":"运动生理学","subjectId":"physiology","category":"运动时机体机能状态变化","summary":"运动性疲劳是由运动负荷引起机体工作能力暂时性下降的一种正常生理现象，1982年第五届国际运动生物化学会议将运动性疲劳正式定义为：机体不能将它的机能保持在某一特定的水平和(或)不能维持某一特定的运动强度","source":"wiki/concepts/运动性疲劳.md"},"高原习服":{"name":"高原习服","subject":"运动生理学","subjectId":"physiology","category":"环境与训练","summary":"机体在高原低氧环境中逐渐产生适应性生理变化的过程，可分为短期习服（数天至数月）和长期习服（数年），其中长期习服称为高原适应。","source":"wiki/concepts/高原习服.md"},"热习服":{"name":"热习服","subject":"运动生理学","subjectId":"physiology","category":"环境与训练","summary":"反复在热环境中运动使机体产生耐热适应性变化的过程。","source":"wiki/concepts/热习服.md"},"冷习服":{"name":"冷习服","subject":"运动生理学","subjectId":"physiology","category":"环境与训练","summary":"反复在冷环境中暴露或运动使机体产生耐寒适应性变化的过程。","source":"wiki/concepts/冷习服.md"},"儿童少年生长发育":{"name":"儿童少年生长发育","subject":"运动生理学","subjectId":"physiology","category":"特殊人群","summary":"儿童少年期身体各器官系统在形态和功能上的生长与成熟过程，是运动训练干预的重要窗口期。","source":"wiki/concepts/儿童少年生长发育.md"},"竞技能力":{"name":"竞技能力","subject":"运动训练学","subjectId":"training","category":"运动训练学","summary":"竞技能力即指运动员的参赛能力，是运动员参加比赛的主观条件或自身才能，由具有不同表现形式和不同作用的体能、技能、战术能力、心理能力以及知识能力所构成，并综合地表现于专项竞技的过程之中。","source":"wiki/concepts/竞技能力.md"},"运动成绩":{"name":"运动成绩","subject":"运动训练学","subjectId":"training","category":"运动训练学","summary":"运动成绩是运动员参加比赛的结果，是根据特定评定行为对运动员及对手竞技能力发挥状况的综合评定，包含名次和竞技水平两个维度。","source":"wiki/concepts/运动成绩.md"},"木桶理论":{"name":"木桶理论","subject":"运动训练学","subjectId":"training","category":"运动训练学","summary":"以木桶各木片长度代表不同子能力，水平面高度代表总体竞技水平，强调各要素的协调全面发展，通过补短保持不同竞技能力间的均衡性。","source":"wiki/concepts/木桶理论.md"},"积木模型":{"name":"积木模型","subject":"运动训练学","subjectId":"training","category":"运动训练学","summary":"竞技能力构成因素中某种素质或能力的缺陷，可由其高度发展的素质或能力在一定范围内予以弥补和代偿，使总体竞技能力保持在特定水平，即非均衡结构的代偿效应。","source":"wiki/concepts/积木模型.md"},"双子模型":{"name":"双子模型","subject":"运动训练学","subjectId":"training","category":"运动训练学","summary":"由木桶模型和积木模型组合而成的复合结构模型，既强调竞技能力各因素的整体性与整合性，又注重各因素的互补性。","source":"wiki/concepts/双子模型.md"},"适宜负荷与适时恢复协同训练原则":{"name":"适宜负荷与适时恢复协同训练原则","subject":"运动训练学","subjectId":"training","category":"运动训练学","summary":"适宜负荷与适时恢复协同训练原则是指，根据运动员的现实可能和人体竞技能力的训练适应规律，以及提高运动员竞技能力的需要，在训练中给予相应量度的负荷，训练后及时消除运动员在训练中所产生的疲劳，通过机体适应过程，提高运动员竞技能力和取得理想训练效果的训练原则。","source":"wiki/concepts/适宜负荷与适时恢复协同训练原则.md"},"专项竞技需要与基础运动能力协同训练原则":{"name":"专项竞技需要与基础运动能力协同训练原则","subject":"运动训练学","subjectId":"training","category":"运动训练学","summary":"专项竞技需要与基础运动能力协同训练原则是指，要“从实战出发”，根据实现专项参赛目标的需要，制订训练计划，提出训练要求。","source":"wiki/concepts/专项竞技需要与基础运动能力协同训练原则.md"},"系统持续与周期安排协同训练原则":{"name":"系统持续与周期安排协同训练原则","subject":"运动训练学","subjectId":"training","category":"运动训练学","summary":"系统持续与周期安排协同训练原则是指，运动员系统持续地从事运动训练，并分阶段做出周期性安排的训练原则。","source":"wiki/concepts/系统持续与周期安排协同训练原则.md"},"导向激励与健康保障协同训练原则":{"name":"导向激励与健康保障协同训练原则","subject":"运动训练学","subjectId":"training","category":"运动训练学","summary":"导向激励与健康保障协同训练原则是指以实现预设目标为导向，激励运动员积极参与，并在为运动员身心健康提供有力保障的条件下组织运动训练活动的训练原则。","source":"wiki/concepts/导向激励与健康保障协同训练原则.md"},"间歇训练法":{"name":"间歇训练法","subject":"运动训练学","subjectId":"training","category":"运动训练学","summary":"间歇训练法是指对练习过程的间歇时间具有严格规定，使机体处于不完全恢复状态下，反复进行训练的练习方法。","source":"wiki/concepts/间歇训练法.md"},"重复训练法":{"name":"重复训练法","subject":"运动训练学","subjectId":"training","category":"运动训练学","summary":"重复训练法是指多次重复同一练习，两次(组)练习之间安排相对充分休息的练习方法。","source":"wiki/concepts/重复训练法.md"},"持续训练法":{"name":"持续训练法","subject":"运动训练学","subjectId":"training","category":"运动训练学","summary":"持续训练法是指负荷强度较低、负荷时间较长、无间歇地连续进行训练的练习方法。","source":"wiki/concepts/持续训练法.md"},"比赛训练法":{"name":"比赛训练法","subject":"运动训练学","subjectId":"training","category":"运动训练学","summary":"比赛训练法是指在近似或真实的比赛条件下，按照比赛的规则和方式，以提高训练质量为目的的训练方法。","source":"wiki/concepts/比赛训练法.md"},"运动感觉训练法":{"name":"运动感觉训练法","subject":"运动训练学","subjectId":"training","category":"运动训练学","summary":"运动感觉训练法是指通过提高运动员本体感受及对时间空间的感知能力，来提高反应能力的训练方法。","source":"wiki/concepts/运动感觉训练法.md"},"训练负荷":{"name":"训练负荷","subject":"运动训练学","subjectId":"training","category":"运动训练学","summary":"训练负荷是运动训练过程中以身体练习或心理刺激为基本手段对运动员机体施加的训练刺激，由负荷量和负荷强度两个基本维度构成。","source":"wiki/concepts/训练负荷.md"},"训练课的结构":{"name":"训练课的结构","subject":"运动训练学","subjectId":"training","category":"运动训练学","summary":"训练课的结构是指训练课的各组成部分及其进行的顺序。一般训练课通常依次由准备部分、基本部分和结束部分3个部分组成。","source":"wiki/concepts/训练课的结构.md"},"全程性多年训练过程":{"name":"全程性多年训练过程","subject":"运动训练学","subjectId":"training","category":"运动训练学","summary":"全程性多年训练过程是指运动员从开始参加竞技训练，经过系统训练达到个人的竞技高峰，直到最终退役的整个发展过程；区间性多年训练过程则是指全程性多年训练过程中具有特定任务的、阶段性的多年训练过程，一般会持续2~6年的时间。","source":"wiki/concepts/全程性多年训练过程.md"},"赛前训练":{"name":"赛前训练","subject":"运动训练学","subjectId":"training","category":"运动训练学","summary":"赛前训练是指运动员在参加重大比赛前为创造优异运动成绩所做的专门性训练。","source":"wiki/concepts/赛前训练.md"},"状态诊断":{"name":"状态诊断","subject":"运动训练学","subjectId":"training","category":"运动训练学","summary":"状态诊断是对运动员训练过程的起始状态进行全面评估的工作，为训练过程确立客观准确的出发点，包含运动成绩诊断、竞技能力诊断和训练负荷诊断三大基本内容。","source":"wiki/concepts/状态诊断.md"},"力量":{"name":"力量","subject":"运动训练学","subjectId":"training","category":"身体素质","summary":"肌肉力量是人体肌肉工作时克服阻力的能力。通常所说的\"肌肉力量\"主要指绝对肌力，即肌肉做最大随意收缩时所能产生的张力。","source":"wiki/concepts/力量.md"},"速度":{"name":"速度","subject":"运动训练学","subjectId":"training","category":"身体素质","summary":"速度是指人体快速运动的能力。","source":"wiki/concepts/速度.md"},"耐力":{"name":"耐力","subject":"运动训练学","subjectId":"training","category":"身体素质","summary":"①耐力是指机体在一定时间内保持特定强度负荷或动作质量的能力。","source":"wiki/concepts/耐力.md"},"柔韧素质":{"name":"柔韧素质","subject":"运动训练学","subjectId":"training","category":"身体素质","summary":"柔韧（flexibility）是人体关节活动幅度的大小以及跨过关节的韧带、肌腱、肌肉、皮肤及其他组织的弹性和伸展的能力，通过关节运动的幅度表现出来。","source":"wiki/concepts/柔韧素质.md"},"灵敏素质":{"name":"灵敏素质","subject":"运动训练学","subjectId":"training","category":"身体素质","summary":"灵敏是运动者在变换条件的情况下，迅速、准确、协调地改变身体运动的空间位置和运动方向的能力，是速度、柔韧、力量等素质的综合反映，突出特点为环境突然变化时能随机应变完成动作并创造出新动作。","source":"wiki/concepts/灵敏素质.md"},"协调能力":{"name":"协调能力","subject":"运动训练学","subjectId":"training","category":"身体素质","summary":"协调能力是指运动员机体不同器官、不同部位在运动中协同配合完成特定动作的能力。","source":"wiki/concepts/协调能力.md"},"力量训练":{"name":"力量训练","subject":"运动训练学","subjectId":"training","category":"力量训练","summary":"抗阻力训练又称力量训练，是通过对抗外部阻力使机体产生结构和功能适应性变化的训练方式，主要通过增长肌肉和改善神经肌肉控制实现力量增长。","source":"wiki/concepts/力量训练.md"},"重复力量训练法":{"name":"重复力量训练法","subject":"运动训练学","subjectId":"training","category":"力量训练","summary":"重复力量训练法是指通过重复进行同一练习，练习间保持充分恢复的力量训练方法。","source":"wiki/concepts/重复力量训练法.md"},"核心力量训练":{"name":"核心力量训练","subject":"运动训练学","subjectId":"training","category":"力量训练","summary":"针对躯干深层稳定肌群（腹横肌、多裂肌、盆底肌等）的力量训练，强调脊柱稳定控制。","source":"wiki/concepts/核心力量训练.md"},"超等长训练法":{"name":"超等长训练法","subject":"运动训练学","subjectId":"training","category":"力量训练","summary":"超等长训练法是指肌肉被快速地拉长，然后快速收缩，利用肌腱弹性、肌肉收缩性和牵张反射来发展力量的训练形式。","source":"wiki/concepts/超等长训练法.md"},"金字塔训练法":{"name":"金字塔训练法","subject":"运动训练学","subjectId":"training","category":"力量训练","summary":"金字塔训练法是指从一定负荷强度开始，逐渐递增强度，直到最大强度的训练方法。","source":"wiki/concepts/金字塔训练法.md"},"FITT-VP原则":{"name":"FITT-VP原则","subject":"运动训练学","subjectId":"training","category":"力量训练","summary":"运动处方的六大核心要素框架：频率(Frequency)、强度(Intensity)、时间(Time)、方式(Type)、总量(Volume)、进阶(Progression)。","source":"wiki/concepts/FITT-VP原则.md"},"学校体育":{"name":"学校体育","subject":"学校体育学","subjectId":"school","category":"学校体育学","summary":"学校体育是以增强学生体质、传递体育文化为目的的教育过程，是学校教育的重要组成部分，与德育、智育、美育共同构成学校教育的完整体系。","source":"wiki/concepts/学校体育.md"},"学校体育四大功能":{"name":"学校体育四大功能","subject":"学校体育学","subjectId":"school","category":"学校体育学","summary":"学校体育功能是指学校体育在一定环境和条件下对人和社会发挥的作用，主要包括教育功能、健身功能、文化功能、社会功能四大方面。","source":"wiki/concepts/学校体育四大功能.md"},"学校体育目标体系":{"name":"学校体育目标体系","subject":"学校体育学","subjectId":"school","category":"学校体育学","summary":"学校体育目标是学校体育工作的出发点和归宿，是学校体育在一定时期内预期达到的成果和规格，构成包含总目标→学段目标→学年目标→单元目标→课时目标的五级层次体系。","source":"wiki/concepts/学校体育目标体系.md"},"终身体育":{"name":"终身体育","subject":"学校体育学","subjectId":"school","category":"学校体育学","summary":null,"source":"wiki/concepts/终身体育.md"},"社区体育":{"name":"社区体育","subject":"学校体育学","subjectId":"school","category":"学校体育学","summary":null,"source":"wiki/concepts/社区体育.md"},"体育课程":{"name":"体育课程","subject":"学校体育学","subjectId":"school","category":"学校体育学","summary":"体育与健康课程是一门以身体练习为主要手段，以体育与健康知识、技能和方法为主要学习内容，以增进学生健康、培养学生终身体育意识和能力为主要目标的课程。","source":"wiki/concepts/体育课程.md"},"体育课程编制":{"name":"体育课程编制","subject":"学校体育学","subjectId":"school","category":"学校体育学","summary":"体育课程编制是根据学校教育目标和体育课程标准，系统设计体育课程目标、内容、实施和评价方案的过程，包含课程目标确定→课程内容选择→课程内容组织→课程实施→课程评价五个阶段。","source":"wiki/concepts/体育课程编制.md"},"核心素养":{"name":"核心素养","subject":"学校体育学","subjectId":"school","category":"学校体育学","summary":"体育与健康学科核心素养是学生通过体育与健康课程学习而逐步形成的正确价值观、必备品格和关键能力，包括运动能力、健康行为、体育品德三个方面。","source":"wiki/concepts/核心素养.md"},"五育融合":{"name":"五育融合","subject":"学校体育学","subjectId":"school","category":"学校体育学","summary":"五育融合是指在教育实践中将德育、智育、体育、美育、劳动教育有机融合，形成德智体美劳全面培养的教育体系，体育在其中发挥独特的身体教育价值和跨育桥梁作用。","source":"wiki/concepts/五育融合.md"},"体教融合":{"name":"体教融合","subject":"学校体育学","subjectId":"school","category":"学校体育学","summary":"体教融合是新时代我国学校体育改革的核心政策方向，强调体育与教育在理念、资源、机制上的深度融合，以促进青少年文化学习和体育锻炼协调发展，培养全面发展的高素质人才和竞技体育后备人才。","source":"wiki/concepts/体教融合.md"},"课程思政":{"name":"课程思政","subject":"学校体育学","subjectId":"school","category":"学校体育学","summary":"体育课程思政是将思想政治教育有机融入体育教学全过程，以构建全员、全程、全方位育人格局为目标，实现体育与德育的深度融合，落实\"立德树人\"根本任务。","source":"wiki/concepts/课程思政.md"},"跨学科主题教育":{"name":"跨学科主题教育","subject":"学校体育学","subjectId":"school","category":"学校体育学","summary":"跨学科主题教育是打破学科壁垒，以某一主题为核心整合多学科知识和方法的教学活动，在体育教学中体现为以体育活动为载体融合其他学科知识实现综合育人。","source":"wiki/concepts/跨学科主题教育.md"},"体育教学":{"name":"体育教学","subject":"学校体育学","subjectId":"school","category":"学校体育学","summary":null,"source":"wiki/concepts/体育教学.md"},"体育教学六大原则":{"name":"体育教学六大原则","subject":"学校体育学","subjectId":"school","category":"学校体育学","summary":"体育教学原则是长期体育教学实践经验的科学总结和概括，是体育教学客观规律的正确反映，是体育教学工作必须遵循的基本要求和准则。","source":"wiki/concepts/体育教学六大原则.md"},"学生主体性原则":{"name":"学生主体性原则","subject":"学校体育学","subjectId":"school","category":"学校体育学","summary":null,"source":"wiki/concepts/学生主体性原则.md"},"分组教学":{"name":"分组教学","subject":"学校体育学","subjectId":"school","category":"学校体育学","summary":"分组教学是体育教学中最基本的教学组织形式之一，指体育教师按照某种特定的方法将学生分为若干组进行的教学活动。","source":"wiki/concepts/分组教学.md"},"体育教学方法":{"name":"体育教学方法","subject":"学校体育学","subjectId":"school","category":"学校体育学","summary":"体育教学方法是在体育教学过程中，教师和学生为实现体育教学目标、完成体育教学任务而采取的教与学相互作用的活动方式的总称，按信息传递方式分为五大类。","source":"wiki/concepts/体育教学方法.md"},"体育教学目标层次":{"name":"体育教学目标层次","subject":"学校体育学","subjectId":"school","category":"学校体育学","summary":"体育教学目标是体育教学中师生预期达到的学习结果和标准，按层级分为学年目标→单元目标→课时目标三个层次，每个层次从运动参与、运动技能、身体健康、心理健康与社会适应四个维度进行设定。","source":"wiki/concepts/体育教学目标层次.md"},"体育教学设计程序":{"name":"体育教学设计程序","subject":"学校体育学","subjectId":"school","category":"学校体育学","summary":"体育教学设计是体育教师在备课过程中，系统规划体育教学活动的过程，包含学情分析→确定目标→选择内容→设计方法→组织实施→评价反馈六大环节。","source":"wiki/concepts/体育教学设计程序.md"},"体育教学评价三类型":{"name":"体育教学评价三类型","subject":"学校体育学","subjectId":"school","category":"学校体育学","summary":"体育教学评价是对体育教学活动及其效果的价值判断过程，按功能分为诊断性评价、形成性评价、终结性评价三种类型，贯穿教学全过程。","source":"wiki/concepts/体育教学评价三类型.md"},"体育教师":{"name":"体育教师","subject":"学校体育学","subjectId":"school","category":"学校体育学","summary":"体育教师是在各级学校中对学生进行体育教育的教育工作者，是完成学校体育工作任务的具体执行者和组织者，承担体育教学、课外体育活动组织、运动训练指导和学校体育管理等职责。","source":"wiki/concepts/体育教师.md"},"体育教师基本职责":{"name":"体育教师基本职责","subject":"学校体育学","subjectId":"school","category":"学校体育学","summary":"体育教师是学校体育工作的具体执行者和组织者，其基本职责包括教学、训练、科研、管理、社会服务五个方面。","source":"wiki/concepts/体育教师基本职责.md"},"体育品德":{"name":"体育品德","subject":"学校体育学","subjectId":"school","category":"学校体育学","summary":null,"source":"wiki/concepts/体育品德.md"},"课余体育":{"name":"课余体育","subject":"学校体育学","subjectId":"school","category":"学校体育学","summary":"课余体育是指学生在课余时间里，运用各种身体练习和多种方法，以发展身体、增进健康、提高运动技术水平和丰富业余文化生活为目的而进行的多种形式内容的体育教育活动。它主要包括早操、课间操、班级体育活动、课余训练、课余竞赛以及校外体育、家庭体育等多种组织形式和内容。","source":"wiki/concepts/课余体育.md"},"课余体育特点与功能":{"name":"课余体育特点与功能","subject":"学校体育学","subjectId":"school","category":"学校体育学","summary":"课余体育是学生在课余时间里，运用各种身体练习和方法进行的体育锻炼活动，是学校体育的重要组成部分和体育课堂的延伸与补充。","source":"wiki/concepts/课余体育特点与功能.md"},"学校体育管理":{"name":"学校体育管理","subject":"学校体育学","subjectId":"school","category":"学校体育学","summary":"学校体育管理是对学校体育工作全过程进行计划、组织、协调、控制和评价的活动，涵盖教学管理、课余体育管理、师资管理、场地器材管理四大模块。","source":"wiki/concepts/学校体育管理.md"},"学校体育环境":{"name":"学校体育环境","subject":"学校体育学","subjectId":"school","category":"学校体育学","summary":null,"source":"wiki/concepts/学校体育环境.md"}},"cards":[{"id":"phys-vo2max","subjectId":"physiology","subject":"运动生理学","title":"最大摄氧量","topic":"有氧能力 · Fick 方程","prompt":"最大摄氧量反映哪一环节的综合能力？请写出定义，并用 Fick 关系说明它的两个决定因素。","answerLead":"最大摄氧量是大量肌群参加长时间剧烈运动、心肺功能和肌肉利用氧的能力达到极限时，单位时间内所能摄取的最大氧量。","answerPoints":["它反映机体摄入、运输和利用氧的综合能力，是评定有氧工作能力的常用金标准。","Fick 关系：VO₂max = 最大心输出量 × 最大动–静脉氧差。","库内页面还列出直接测量与间接推算两类方法；回答时注意区分“定义”“机制”和“测评”。"],"source":"wiki/concepts/最大摄氧量.md"},{"id":"phys-vt","subjectId":"physiology","subject":"运动生理学","title":"通气阈","topic":"有氧能力 · 无创指标","prompt":"什么是通气阈？它为什么会出现，又如何用于有氧训练？","answerLead":"通气阈是递增负荷运动中，肺通气量由线性增加转为非线性增加的转折点，与乳酸阈和无氧阈密切对应。","answerPoints":["机制线索：血乳酸堆积 → H⁺增加 → 化学感受器受刺激 → 呼吸加深加快 → 肺通气量陡升。","库内页面指出它通常与 4 mmol/L 乳酸阈对应，可作为无创评定有氧能力的指标。","应用：用通气阈对应的心率、功率或跑速划分有氧训练强度区间。"],"source":"wiki/concepts/通气阈.md"},{"id":"phys-epoc","subjectId":"physiology","subject":"运动生理学","title":"运动后过量氧耗","topic":"代谢与供能 · EPOC","prompt":"EPOC 指什么？运动结束后，机体为什么仍需要高于安静水平的摄氧量？","answerLead":"运动后过量氧耗（EPOC）是运动结束后肌肉活动虽已停止，机体摄氧量却不能立即回到安静水平、在一段时间内仍高于安静状态的现象。","answerPoints":["库内页面列举的恢复过程包括磷酸肌酸再合成、乳酸清除、体温恢复、Ca²⁺浓度恢复等。","心率与呼吸频率恢复、激素调节等同样需要额外耗氧。","答题时可先界定“运动后恢复期”，再按恢复任务分点展开。"],"source":"wiki/concepts/运动后过量氧耗.md"},{"id":"train-load","subjectId":"training","subject":"运动训练学","title":"训练负荷","topic":"训练安排 · 量与强度","prompt":"训练负荷的本质是什么？它由哪两个基本维度构成，各自反映什么特征？","answerLead":"训练负荷是运动训练过程中，以身体练习或心理刺激为基本手段，对运动员机体施加的训练刺激。","answerPoints":["负荷量：练习次数、时间、距离等，反映训练的数量特征。","负荷强度：练习重量、速度、难度等，反映训练的质量特征。","库内页面以“适宜负荷 → 疲劳 → 恢复 → 超量恢复 → 再训练”说明负荷安排的理论基础。"],"source":"wiki/concepts/训练负荷.md"},{"id":"train-interval","subjectId":"training","subject":"运动训练学","title":"间歇训练法","topic":"训练方法 · 间歇","prompt":"什么是间歇训练法？它最关键的两个限定是什么？","answerLead":"间歇训练法是对练习过程的间歇时间具有严格规定，使机体处于不完全恢复状态下，反复进行训练的练习方法。","answerPoints":["关键限定：间歇时间有严格规定；机体在两次练习之间处于不完全恢复状态。","库内关联：与重复训练法、持续训练法、配速–节奏训练法并列；下位有高强度间歇训练。"],"source":"wiki/concepts/间歇训练法.md"},{"id":"train-twin","subjectId":"training","subject":"运动训练学","title":"双子模型","topic":"竞技能力 · 复合模型","prompt":"双子模型由哪两个模型组合？它怎样看待竞技能力各因素之间的关系？","answerLead":"双子模型是木桶模型与积木模型组合而成的复合结构模型。","answerPoints":["木桶模型强调各竞技能力要素协调、全面发展，以补短保持均衡；积木模型强调非均衡结构中的互补与代偿。","双子模型既重视竞技能力各因素的整体性与整合性，也重视各因素的互补性。","库内页面提示：不同运动员、不同训练阶段、不同竞技能力可有所侧重。"],"source":"wiki/concepts/双子模型.md · wiki/concepts/木桶理论.md · wiki/concepts/积木模型.md"},{"id":"school-functions","subjectId":"school","subject":"学校体育学","title":"学校体育四大功能","topic":"总论 · 四大功能","prompt":"学校体育有哪四大功能？请各用一句话说明，并指出哪项被视为最本质、最独特的功能。","answerLead":"学校体育主要包括教育功能、健身功能、文化功能、社会功能。","answerPoints":["教育功能：在全面发展教育中培养品德、增强体质、发展智力、提高审美，是素质教育的重要途径。","健身功能：促进生长发育、提高机能、发展身体素质与适应能力；库内页面将其视为最本质、最独特的功能。","文化功能：传承和发展体育精神文化、物质文化、制度文化，塑造校园体育氛围。","社会功能：培养规则意识、合作与竞争等社会适应能力，促进终身体育，输送体育后备人才。"],"source":"wiki/concepts/学校体育四大功能.md"},{"id":"school-principles","subjectId":"school","subject":"学校体育学","title":"体育教学六大原则","topic":"教学论 · 原则","prompt":"写出库内《体育教学六大原则》列出的六项原则；哪一项被标注为重点？","answerLead":"库内概念页把体育教学原则作为体育教学工作必须遵循的基本要求和准则，并列出六项：","answerPoints":["学生主体原则：尊重个体差异，发挥学生主观能动性；库内标为三星重点。","身心全面发展原则；技能教学为主原则；兴趣引导原则。","因材施教原则；负荷适宜原则。","记忆时可用“主体、全面、技能、兴趣、因材、负荷”提取。"],"source":"wiki/concepts/体育教学六大原则.md"},{"id":"school-evaluation","subjectId":"school","subject":"学校体育学","title":"体育教学评价三类型","topic":"评价 · 诊断 / 形成 / 终结","prompt":"按功能划分，体育教学评价有哪三类？分别在什么时间进行，核心用途是什么？","answerLead":"体育教学评价按功能可分为诊断性评价、形成性评价和终结性评价，贯穿教学全过程。","answerPoints":["诊断性评价：教学开始前，了解身体素质、技能基础、兴趣等起点，为教学设计提供依据。","形成性评价：教学过程中，持续收集进展信息，及时反馈并调整教与学。","终结性评价：教学单元或学期结束时，全面评定学习结果，判断教学目标达成程度。"],"source":"wiki/concepts/体育教学评价三类型.md"}],"question":{"id":"respiratory-endurance","title":"试述呼吸系统机能如何影响有氧耐力表现","label":"论述 · 呼吸与有氧耐力","source":"真题练习/试述呼吸系统机能如何影响有氧耐力表现.md","outline":[{"heading":"先搭总框架","text":"有氧耐力取决于氧气摄取、运输和利用三个环节的效率匹配；呼吸系统处在氧进入机体的第一环。"},{"heading":"01 肺通气能力","text":"最大通气量关系单位时间摄氧上限，肺泡通气量决定有效通气；通气不足会先造成氧供缺口。"},{"heading":"02 肺换气机能","text":"围绕肺扩散容量和通气血流比值展开；换气受限时，即使通气量充足，氧气也不能有效入血。"},{"heading":"03 呼吸肌耐力","text":"呼吸肌提前疲劳会提高呼吸做功与耗氧，并可通过血液重新分配减少运动肌氧供，使疲劳提前。"},{"heading":"04 呼吸调节能力","text":"随运动强度匹配呼吸频率与深度，满足代谢需要、维持酸碱平衡；调节不足会造成节律紊乱与氧供需失衡。"},{"heading":"收束到训练","text":"长期有氧训练可改善通气效率、换气能力、呼吸肌耐力与呼吸调节，从氧摄入端提升有氧耐力。"}]},"planMilestones":[{"date":"2026-06-13","label":"D1 · 三科启动","short":"D1","kind":"start"},{"date":"2026-08-14","label":"R1 计划结束","short":"R1","kind":"planned"},{"date":"2026-09-26","label":"R2 计划结束","short":"R2","kind":"planned"},{"date":"2026-10-02","label":"R3 计划结束","short":"R3","kind":"planned"},{"date":"2026-10-03","label":"应用期开始","short":"应用","kind":"phase"},{"date":"2026-12-20","label":"考研初试","short":"初试","kind":"exam"}]};
+    const VAULT_DATA = {"meta":{"title":"体育考研工作台","timezone":"Asia/Shanghai","examDate":"2026-12-20","planVersion":"v7.0","planLabelDate":"2026-06-22","planFileMtime":"2026-07-14","mode":"first-day","sourceSnapshotDate":"2026-12-17","firstDayDate":"2026-06-13","firstDayNumber":1,"firstWeek":1},"diary":{"total":54,"firstDate":"2026-05-13","latestDate":"2026-07-28","latestDay":46,"latestTopic":"第八章 运动员战术能力及其训练","sinceRestart":30,"latestRound":1,"allCompletionZero":true,"allReviewZero":true,"allFocusZero":true,"allReviewScoreZero":true,"currentStudyDays":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,27,30,32,40,46],"subjectCounts":{"运动生理学":10,"体育综合346":44}},"fsrs":{"total":104,"unique":102,"reviewed":0,"duplicates":[{"name":"1.体育课程改革发展趋势 (2008、2017、2019)","count":2},{"name":"2.体育课程内容选择标准 (2005、2009、2015)","count":2}],"matched":59,"missing":45,"subjects":[{"name":"运动生理学","entries":62,"unique":62,"matched":59,"reviewed":0,"color":"#D65A3A"},{"name":"运动训练学","entries":2,"unique":2,"matched":0,"reviewed":0,"color":"#167C78"},{"name":"学校体育学","entries":40,"unique":38,"matched":0,"reviewed":0,"color":"#4764C4"}]},"actual":{"wikiConcepts":436,"wikiSources":232,"wikiEntities":5,"wikiSynthesis":10,"wikiTemplates":4,"wikiRootMd":5,"wikiAllMd":692,"sports346Files":0,"realQuestionFiles":1},"subjects":[{"name":"运动生理学","short":"生理","code":"01","color":"#D65A3A","soft":"#FBE4DB","desc":"从骨骼肌、能量供应到心肺与神经调控，理解人体对运动的反应与适应。","id":"physiology","inventoryTotal":113,"related":[{"name":"骨骼肌与运动","count":17},{"name":"代谢与供能","count":15},{"name":"血液与循环","count":11},{"name":"有氧/无氧工作能力","count":18},{"name":"神经系统与感觉","count":17},{"name":"内分泌系统","count":5},{"name":"运动时机能变化","count":17},{"name":"运动时机体机能状态变化","count":5},{"name":"环境与训练","count":5},{"name":"特殊人群","count":2},{"name":"运动生理学","count":1}],"primary":[{"name":"有氧/无氧工作能力","count":18},{"name":"骨骼肌与运动","count":17},{"name":"神经系统与感觉","count":17},{"name":"代谢与供能","count":15}],"topics":[{"index":"01","title":"骨骼肌与运动","kicker":"收缩与募集","tagline":"从电兴奋到肌丝滑行，再到运动单位募集。","tags":["兴奋收缩耦联","骨骼肌收缩","运动单位","肌纤维类型"]},{"index":"02","title":"代谢与供能","kicker":"能量供应","tagline":"三条供能系统如何为不同强度的运动供能。","tags":["三大供能系统","磷酸原供能","糖酵解","有氧氧化"]},{"index":"03","title":"血液与循环","kicker":"泵血与运输","tagline":"心脏泵血、氧运输与血液指标。","tags":["心动周期","每搏输出量","心输出量","血红蛋白"]},{"index":"04","title":"有氧 / 无氧能力","kicker":"摄氧与阈值","tagline":"有氧能力的上限、拐点及训练强度锚点。","tags":["最大摄氧量","乳酸阈","无氧阈","通气阈"]},{"index":"05","title":"神经与感觉","kicker":"感受与姿势","tagline":"本体感受器如何参与姿势与运动控制。","tags":["肌梭","腱梭","状态反射","本体感觉"]},{"index":"06","title":"内分泌调节","kicker":"激素与适应","tagline":"训练应激中的内分泌调节线索。","tags":["睾酮","皮质醇","儿茶酚胺","促红细胞生成素"]},{"index":"07","title":"机能变化与恢复","kicker":"从赛前到恢复","tagline":"赛前状态、极点、疲劳、超量恢复与进入工作状态。","tags":["赛前状态","极点","超量恢复","运动性疲劳"]},{"index":"08","title":"环境与特殊人群","kicker":"适应与差异","tagline":"高原、冷热环境与儿童少年等特殊人群。","tags":["高原习服","热习服","冷习服","儿童少年生长发育"]}]},{"name":"运动训练学","short":"训练","code":"02","color":"#167C78","soft":"#DDF1EC","desc":"围绕竞技能力、训练原则、方法、负荷与计划，把理论落到训练安排。","id":"training","inventoryTotal":131,"related":[{"name":"运动训练学","count":88},{"name":"身体素质","count":29},{"name":"力量训练","count":14}],"primary":[{"name":"运动训练学","count":88},{"name":"身体素质","count":29},{"name":"力量训练","count":14}],"topics":[{"index":"01","title":"竞技能力与成绩","kicker":"模型与结构","tagline":"从木桶补短、积木代偿到双子复合模型。","tags":["竞技能力","运动成绩","木桶理论","积木模型","双子模型"]},{"index":"02","title":"训练原则","kicker":"协同原则群","tagline":"新版教材中的协同原则，注意概念之间的关系。","tags":["适宜负荷与适时恢复协同训练原则","专项竞技需要与基础运动能力协同训练原则","系统持续与周期安排协同训练原则","导向激励与健康保障协同训练原则"]},{"index":"03","title":"方法与手段","kicker":"怎么练","tagline":"按负荷、间歇与组织形式区分常用训练方法。","tags":["间歇训练法","重复训练法","持续训练法","比赛训练法","运动感觉训练法"]},{"index":"04","title":"负荷与训练安排","kicker":"从一节课到多年","tagline":"训练负荷、课的结构、多年过程、赛前与状态诊断。","tags":["训练负荷","训练课的结构","全程性多年训练过程","赛前训练","状态诊断"]},{"index":"05","title":"身体素质","kicker":"体能六维","tagline":"力量、速度、耐力、柔韧、灵敏与协调。","tags":["力量","速度","耐力","柔韧素质","灵敏素质","协调能力"]},{"index":"06","title":"力量训练","kicker":"方法与变量","tagline":"负荷控制、典型方法与爆发力训练手段。","tags":["力量训练","重复力量训练法","核心力量训练","超等长训练法","金字塔训练法","FITT-VP原则"]}]},{"name":"学校体育学","short":"学体","code":"03","color":"#4764C4","soft":"#E3E9FB","desc":"从总论、课程、教学到教师与管理，搭建学校体育的育人与教学框架。","id":"school","inventoryTotal":27,"related":[{"name":"学校体育学","count":27}],"primary":[{"name":"学校体育学","count":27}],"topics":[{"index":"01","title":"学校体育总论","kicker":"功能与目标","tagline":"学校体育、四大功能、目标体系与终身体育。","tags":["学校体育","学校体育四大功能","学校体育目标体系","终身体育","社区体育"]},{"index":"02","title":"课程与改革","kicker":"课程 · 政策 · 素养","tagline":"课程编制、核心素养、五育融合与体教融合。","tags":["体育课程","体育课程编制","核心素养","五育融合","体教融合","课程思政","跨学科主题教育"]},{"index":"03","title":"教学与原则","kicker":"教与学的关系","tagline":"体育教学基本理论、六大原则与学生主体。","tags":["体育教学","体育教学六大原则","学生主体性原则","分组教学"]},{"index":"04","title":"教学方法与设计","kicker":"从目标到教案","tagline":"五类教学方法、目标层次与设计程序。","tags":["体育教学方法","体育教学目标层次","体育教学设计程序"]},{"index":"05","title":"评价与教师","kicker":"评什么 · 谁来教","tagline":"三类教学评价、体育教师职责与体育品德。","tags":["体育教学评价三类型","体育教师","体育教师基本职责","体育品德"]},{"index":"06","title":"课余体育与管理","kicker":"课堂之外","tagline":"课余体育、学校体育管理与育人环境。","tags":["课余体育","课余体育特点与功能","学校体育管理","学校体育环境"]}]}],"concepts":{"兴奋收缩耦联":{"name":"兴奋收缩耦联","subject":"运动生理学","subjectId":"physiology","category":"骨骼肌与运动","summary":"以肌细胞膜电变化为特征的兴奋过程和以肌丝滑行为基础的收缩过程之间的中间过程，教材明确分为三个主要步骤。","source":"wiki/concepts/兴奋收缩耦联.md"},"骨骼肌收缩":{"name":"骨骼肌收缩","subject":"运动生理学","subjectId":"physiology","category":"骨骼肌与运动","summary":"骨骼肌收缩是指骨骼肌在受到神经冲动刺激后，通过兴奋-收缩耦联和肌丝滑行机制产生张力或缩短的生理过程，是人体产生运动和维持姿势的基础。","source":"wiki/concepts/骨骼肌收缩.md"},"运动单位":{"name":"运动单位","subject":"运动生理学","subjectId":"physiology","category":"骨骼肌与运动","summary":"运动单位是指一个α运动神经元及其所支配的全部骨骼肌纤维所构成的功能单位，是骨骼肌收缩的最小功能单元。运动单位募集是指骨骼肌力量增加时激活更多运动单位的现象。","source":"wiki/concepts/运动单位.md"},"肌纤维类型":{"name":"肌纤维类型","subject":"运动生理学","subjectId":"physiology","category":"骨骼肌与运动","summary":"肌纤维类型是指根据骨骼肌纤维的形态、代谢和机能特征进行分类，主要分为慢肌纤维（I型）和快肌纤维（II型），两类纤维在运动中的动员顺序和适应能力存在显著差异。","source":"wiki/concepts/肌纤维类型.md"},"三大供能系统":{"name":"三大供能系统","subject":"运动生理学","subjectId":"physiology","category":"代谢与供能","summary":"人体在各种运动中所需要的能量分别由三种不同的能源系统供给，即磷酸原系统、酵解能系统和氧化能系统。","source":"wiki/concepts/三大供能系统.md"},"磷酸原供能":{"name":"磷酸原供能","subject":"运动生理学","subjectId":"physiology","category":"代谢与供能","summary":"磷酸原供能系统是肌肉在极量运动中由ATP直接分解供能、通过CP在肌酸激酶作用下再合成ATP的迅速供能系统，维持运动时间约6-8秒，是不可替代的迅速能源。","source":"wiki/concepts/磷酸原供能.md"},"糖酵解":{"name":"糖酵解","subject":"运动生理学","subjectId":"physiology","category":"代谢与供能","summary":"糖酵解是指运动中骨骼肌糖原或葡萄糖在无氧条件下通过酵解酶催化酵解，生成乳酸并快速释放少量ATP供肌肉利用的能源系统。","source":"wiki/concepts/糖酵解.md"},"有氧氧化":{"name":"有氧氧化","subject":"运动生理学","subjectId":"physiology","category":"代谢与供能","summary":"有氧氧化是指在氧气供应充足条件下，糖、脂肪、蛋白质等能源物质被彻底氧化分解为CO₂和H₂O，并释放大量ATP的代谢供能过程，是长时间低-中强度运动的主要供能方式。","source":"wiki/concepts/有氧氧化.md"},"心动周期":{"name":"心动周期","subject":"运动生理学","subjectId":"physiology","category":"血液与循环","summary":"心脏一次收缩和舒张所构成的机械活动周期，是分析心脏泵血功能的基本时间单位。","source":"wiki/concepts/心动周期.md"},"每搏输出量":{"name":"每搏输出量","subject":"运动生理学","subjectId":"physiology","category":"血液与循环","summary":"心脏每次搏动从左心室射入主动脉的血量，是心输出量的决定因素之一。","source":"wiki/concepts/每搏输出量.md"},"心输出量":{"name":"心输出量","subject":"运动生理学","subjectId":"physiology","category":"有氧/无氧工作能力","summary":"心输出量是指每分钟一侧心室射入动脉的血液总量，等于每搏输出量与心率的乘积，是反映心脏泵血功能的核心指标。","source":"wiki/concepts/心输出量.md"},"血红蛋白":{"name":"血红蛋白","subject":"运动生理学","subjectId":"physiology","category":"有氧/无氧工作能力","summary":"血红蛋白是红细胞中的含铁蛋白质，是运输O₂和CO₂的核心载体，同时具有缓冲血液酸碱度的功能，是评定运动员机能状态和训练水平的关键指标。","source":"wiki/concepts/血红蛋白.md"},"最大摄氧量":{"name":"最大摄氧量","subject":"运动生理学","subjectId":"physiology","category":"有氧/无氧工作能力","summary":"人体在进行有大量肌群参加的长时期剧烈运动中，当心肺功能和肌肉利用氧的能力达到人体极限水平时，单位时间内所能摄取的最大氧量。","source":"wiki/concepts/最大摄氧量.md"},"乳酸阈":{"name":"乳酸阈","subject":"运动生理学","subjectId":"physiology","category":"有氧/无氧工作能力","summary":"递增负荷运动中，血乳酸浓度急剧增加的拐点，反映有氧→无氧代谢的临界点。","source":"wiki/concepts/乳酸阈.md"},"无氧阈":{"name":"无氧阈","subject":"运动生理学","subjectId":"physiology","category":"有氧/无氧工作能力","summary":"运动强度递增过程中，有氧代谢供能开始向无氧代谢供能过渡的临界点，是比乳酸阈更上位的理论概念。","source":"wiki/concepts/无氧阈.md"},"通气阈":{"name":"通气阈","subject":"运动生理学","subjectId":"physiology","category":"有氧/无氧工作能力","summary":"递增负荷运动中肺通气量非线性增加的转折点，与乳酸阈和无氧阈密切对应。","source":"wiki/concepts/通气阈.md"},"肌梭":{"name":"肌梭","subject":"运动生理学","subjectId":"physiology","category":"神经系统与感觉","summary":"① 结构：肌梭是肌肉中的一种梭形感受器，位于肌纤维之间并与肌纤维平行排列。","source":"wiki/concepts/肌梭.md"},"腱梭":{"name":"腱梭","subject":"运动生理学","subjectId":"physiology","category":"神经系统与感觉","summary":"① 结构：腱梭分布在肌腱胶原纤维之间的一种张力感受器，与梭外肌纤维串联。","source":"wiki/concepts/腱梭.md"},"状态反射":{"name":"状态反射","subject":"运动生理学","subjectId":"physiology","category":"神经系统与感觉","summary":"状态反射是指头部空间位置改变时，反射性地引起四肢肌张力重新调整的反射活动，由迷路紧张反射和颈紧张反射两部分组成，属于脑干控制的姿势反射。","source":"wiki/concepts/状态反射.md"},"本体感觉":{"name":"本体感觉","subject":"运动生理学","subjectId":"physiology","category":"神经系统与感觉","summary":"本体感觉是指分布在肌肉、肌腱和关节囊中的肌梭与腱梭等本体感受器受到刺激后，产生的躯体各部位相对位置和状态的感觉，也称为运动觉，是运动控制和技能形成的关键感觉基础。","source":"wiki/concepts/本体感觉.md"},"睾酮":{"name":"睾酮","subject":"运动生理学","subjectId":"physiology","category":"内分泌系统","summary":"睾酮是人体内分泌系统的重要激素，在运动训练中发挥关键的调节作用。","source":"wiki/concepts/睾酮.md"},"皮质醇":{"name":"皮质醇","subject":"运动生理学","subjectId":"physiology","category":"内分泌系统","summary":"皮质醇是人体内分泌系统的重要激素，在运动训练中发挥关键的调节作用。","source":"wiki/concepts/皮质醇.md"},"儿茶酚胺":{"name":"儿茶酚胺","subject":"运动生理学","subjectId":"physiology","category":"内分泌系统","summary":"儿茶酚胺是指含有儿茶酚结构与胺基的生物活性物质，主要包括肾上腺素、去甲肾上腺素和多巴胺，由肾上腺髓质和交感神经节后纤维合成释放，是应激状态下调节心血管活动、代谢水平和神经传导的关键单胺类物质。","source":"wiki/concepts/儿茶酚胺.md"},"促红细胞生成素":{"name":"促红细胞生成素","subject":"运动生理学","subjectId":"physiology","category":"内分泌系统","summary":"促红细胞生成素（EPO）是一种主要促进红细胞生成、维持血液中红细胞和血红蛋白数量的激素，在运动训练中可作为耐力运动员机能状态评价和预测指标。","source":"wiki/concepts/促红细胞生成素.md"},"赛前状态":{"name":"赛前状态","subject":"运动生理学","subjectId":"physiology","category":"运动时机能变化","summary":"赛前状态(pre-competition state)是指在参加正式比赛或训练前，人体某些器官、系统产生的一系列条件反射性机能变化，可出现在比赛前数天、数小时或数分钟，越临近比赛表现越明显。","source":"wiki/concepts/赛前状态.md"},"极点":{"name":"极点","subject":"运动生理学","subjectId":"physiology","category":"运动时机体机能状态变化","summary":"极点是人体在进入工作状态过程中，因内脏器官的机能水平不能满足运动器官需要而出现的暂时性生理机能失衡现象。","source":"wiki/concepts/极点.md"},"超量恢复":{"name":"超量恢复","subject":"运动生理学","subjectId":"physiology","category":"运动时机体机能状态变化","summary":"超量恢复是指运动时消耗的能源物质及各器官、系统的机能恢复得超过原有水平的现象，保持一段时间后又回到原有水平，是运动训练产生适应和运动能力提升的生理学基础。","source":"wiki/concepts/超量恢复.md"},"运动性疲劳":{"name":"运动性疲劳","subject":"运动生理学","subjectId":"physiology","category":"运动时机体机能状态变化","summary":"运动性疲劳是由运动负荷引起机体工作能力暂时性下降的一种正常生理现象，1982年第五届国际运动生物化学会议将运动性疲劳正式定义为：机体不能将它的机能保持在某一特定的水平和(或)不能维持某一特定的运动强度","source":"wiki/concepts/运动性疲劳.md"},"高原习服":{"name":"高原习服","subject":"运动生理学","subjectId":"physiology","category":"环境与训练","summary":"机体在高原低氧环境中逐渐产生适应性生理变化的过程，可分为短期习服（数天至数月）和长期习服（数年），其中长期习服称为高原适应。","source":"wiki/concepts/高原习服.md"},"热习服":{"name":"热习服","subject":"运动生理学","subjectId":"physiology","category":"环境与训练","summary":"反复在热环境中运动使机体产生耐热适应性变化的过程。","source":"wiki/concepts/热习服.md"},"冷习服":{"name":"冷习服","subject":"运动生理学","subjectId":"physiology","category":"环境与训练","summary":"反复在冷环境中暴露或运动使机体产生耐寒适应性变化的过程。","source":"wiki/concepts/冷习服.md"},"儿童少年生长发育":{"name":"儿童少年生长发育","subject":"运动生理学","subjectId":"physiology","category":"特殊人群","summary":"儿童少年期身体各器官系统在形态和功能上的生长与成熟过程，是运动训练干预的重要窗口期。","source":"wiki/concepts/儿童少年生长发育.md"},"竞技能力":{"name":"竞技能力","subject":"运动训练学","subjectId":"training","category":"运动训练学","summary":"竞技能力即指运动员的参赛能力，是运动员参加比赛的主观条件或自身才能，由具有不同表现形式和不同作用的体能、技能、战术能力、心理能力以及知识能力所构成，并综合地表现于专项竞技的过程之中。","source":"wiki/concepts/竞技能力.md"},"运动成绩":{"name":"运动成绩","subject":"运动训练学","subjectId":"training","category":"运动训练学","summary":"运动成绩是运动员参加比赛的结果，是根据特定评定行为对运动员及对手竞技能力发挥状况的综合评定，包含名次和竞技水平两个维度。","source":"wiki/concepts/运动成绩.md"},"木桶理论":{"name":"木桶理论","subject":"运动训练学","subjectId":"training","category":"运动训练学","summary":"以木桶各木片长度代表不同子能力，水平面高度代表总体竞技水平，强调各要素的协调全面发展，通过补短保持不同竞技能力间的均衡性。","source":"wiki/concepts/木桶理论.md"},"积木模型":{"name":"积木模型","subject":"运动训练学","subjectId":"training","category":"运动训练学","summary":"竞技能力构成因素中某种素质或能力的缺陷，可由其高度发展的素质或能力在一定范围内予以弥补和代偿，使总体竞技能力保持在特定水平，即非均衡结构的代偿效应。","source":"wiki/concepts/积木模型.md"},"双子模型":{"name":"双子模型","subject":"运动训练学","subjectId":"training","category":"运动训练学","summary":"由木桶模型和积木模型组合而成的复合结构模型，既强调竞技能力各因素的整体性与整合性，又注重各因素的互补性。","source":"wiki/concepts/双子模型.md"},"适宜负荷与适时恢复协同训练原则":{"name":"适宜负荷与适时恢复协同训练原则","subject":"运动训练学","subjectId":"training","category":"运动训练学","summary":"适宜负荷与适时恢复协同训练原则是指，根据运动员的现实可能和人体竞技能力的训练适应规律，以及提高运动员竞技能力的需要，在训练中给予相应量度的负荷，训练后及时消除运动员在训练中所产生的疲劳，通过机体适应过程，提高运动员竞技能力和取得理想训练效果的训练原则。","source":"wiki/concepts/适宜负荷与适时恢复协同训练原则.md"},"专项竞技需要与基础运动能力协同训练原则":{"name":"专项竞技需要与基础运动能力协同训练原则","subject":"运动训练学","subjectId":"training","category":"运动训练学","summary":"专项竞技需要与基础运动能力协同训练原则是指，要“从实战出发”，根据实现专项参赛目标的需要，制订训练计划，提出训练要求。","source":"wiki/concepts/专项竞技需要与基础运动能力协同训练原则.md"},"系统持续与周期安排协同训练原则":{"name":"系统持续与周期安排协同训练原则","subject":"运动训练学","subjectId":"training","category":"运动训练学","summary":"系统持续与周期安排协同训练原则是指，运动员系统持续地从事运动训练，并分阶段做出周期性安排的训练原则。","source":"wiki/concepts/系统持续与周期安排协同训练原则.md"},"导向激励与健康保障协同训练原则":{"name":"导向激励与健康保障协同训练原则","subject":"运动训练学","subjectId":"training","category":"运动训练学","summary":"导向激励与健康保障协同训练原则是指以实现预设目标为导向，激励运动员积极参与，并在为运动员身心健康提供有力保障的条件下组织运动训练活动的训练原则。","source":"wiki/concepts/导向激励与健康保障协同训练原则.md"},"间歇训练法":{"name":"间歇训练法","subject":"运动训练学","subjectId":"training","category":"运动训练学","summary":"间歇训练法是指对练习过程的间歇时间具有严格规定，使机体处于不完全恢复状态下，反复进行训练的练习方法。","source":"wiki/concepts/间歇训练法.md"},"重复训练法":{"name":"重复训练法","subject":"运动训练学","subjectId":"training","category":"运动训练学","summary":"重复训练法是指多次重复同一练习，两次(组)练习之间安排相对充分休息的练习方法。","source":"wiki/concepts/重复训练法.md"},"持续训练法":{"name":"持续训练法","subject":"运动训练学","subjectId":"training","category":"运动训练学","summary":"持续训练法是指负荷强度较低、负荷时间较长、无间歇地连续进行训练的练习方法。","source":"wiki/concepts/持续训练法.md"},"比赛训练法":{"name":"比赛训练法","subject":"运动训练学","subjectId":"training","category":"运动训练学","summary":"比赛训练法是指在近似或真实的比赛条件下，按照比赛的规则和方式，以提高训练质量为目的的训练方法。","source":"wiki/concepts/比赛训练法.md"},"运动感觉训练法":{"name":"运动感觉训练法","subject":"运动训练学","subjectId":"training","category":"运动训练学","summary":"运动感觉训练法是指通过提高运动员本体感受及对时间空间的感知能力，来提高反应能力的训练方法。","source":"wiki/concepts/运动感觉训练法.md"},"训练负荷":{"name":"训练负荷","subject":"运动训练学","subjectId":"training","category":"运动训练学","summary":"训练负荷是运动训练过程中以身体练习或心理刺激为基本手段对运动员机体施加的训练刺激，由负荷量和负荷强度两个基本维度构成。","source":"wiki/concepts/训练负荷.md"},"训练课的结构":{"name":"训练课的结构","subject":"运动训练学","subjectId":"training","category":"运动训练学","summary":"训练课的结构是指训练课的各组成部分及其进行的顺序。一般训练课通常依次由准备部分、基本部分和结束部分3个部分组成。","source":"wiki/concepts/训练课的结构.md"},"全程性多年训练过程":{"name":"全程性多年训练过程","subject":"运动训练学","subjectId":"training","category":"运动训练学","summary":"全程性多年训练过程是指运动员从开始参加竞技训练，经过系统训练达到个人的竞技高峰，直到最终退役的整个发展过程；区间性多年训练过程则是指全程性多年训练过程中具有特定任务的、阶段性的多年训练过程，一般会持续2~6年的时间。","source":"wiki/concepts/全程性多年训练过程.md"},"赛前训练":{"name":"赛前训练","subject":"运动训练学","subjectId":"training","category":"运动训练学","summary":"赛前训练是指运动员在参加重大比赛前为创造优异运动成绩所做的专门性训练。","source":"wiki/concepts/赛前训练.md"},"状态诊断":{"name":"状态诊断","subject":"运动训练学","subjectId":"training","category":"运动训练学","summary":"状态诊断是对运动员训练过程的起始状态进行全面评估的工作，为训练过程确立客观准确的出发点，包含运动成绩诊断、竞技能力诊断和训练负荷诊断三大基本内容。","source":"wiki/concepts/状态诊断.md"},"力量":{"name":"力量","subject":"运动训练学","subjectId":"training","category":"身体素质","summary":"肌肉力量是人体肌肉工作时克服阻力的能力。通常所说的\"肌肉力量\"主要指绝对肌力，即肌肉做最大随意收缩时所能产生的张力。","source":"wiki/concepts/力量.md"},"速度":{"name":"速度","subject":"运动训练学","subjectId":"training","category":"身体素质","summary":"速度是指人体快速运动的能力。","source":"wiki/concepts/速度.md"},"耐力":{"name":"耐力","subject":"运动训练学","subjectId":"training","category":"身体素质","summary":"①耐力是指机体在一定时间内保持特定强度负荷或动作质量的能力。","source":"wiki/concepts/耐力.md"},"柔韧素质":{"name":"柔韧素质","subject":"运动训练学","subjectId":"training","category":"身体素质","summary":"柔韧（flexibility）是人体关节活动幅度的大小以及跨过关节的韧带、肌腱、肌肉、皮肤及其他组织的弹性和伸展的能力，通过关节运动的幅度表现出来。","source":"wiki/concepts/柔韧素质.md"},"灵敏素质":{"name":"灵敏素质","subject":"运动训练学","subjectId":"training","category":"身体素质","summary":"灵敏是运动者在变换条件的情况下，迅速、准确、协调地改变身体运动的空间位置和运动方向的能力，是速度、柔韧、力量等素质的综合反映，突出特点为环境突然变化时能随机应变完成动作并创造出新动作。","source":"wiki/concepts/灵敏素质.md"},"协调能力":{"name":"协调能力","subject":"运动训练学","subjectId":"training","category":"身体素质","summary":"协调能力是指运动员机体不同器官、不同部位在运动中协同配合完成特定动作的能力。","source":"wiki/concepts/协调能力.md"},"力量训练":{"name":"力量训练","subject":"运动训练学","subjectId":"training","category":"力量训练","summary":"抗阻力训练又称力量训练，是通过对抗外部阻力使机体产生结构和功能适应性变化的训练方式，主要通过增长肌肉和改善神经肌肉控制实现力量增长。","source":"wiki/concepts/力量训练.md"},"重复力量训练法":{"name":"重复力量训练法","subject":"运动训练学","subjectId":"training","category":"力量训练","summary":"重复力量训练法是指通过重复进行同一练习，练习间保持充分恢复的力量训练方法。","source":"wiki/concepts/重复力量训练法.md"},"核心力量训练":{"name":"核心力量训练","subject":"运动训练学","subjectId":"training","category":"力量训练","summary":"针对躯干深层稳定肌群（腹横肌、多裂肌、盆底肌等）的力量训练，强调脊柱稳定控制。","source":"wiki/concepts/核心力量训练.md"},"超等长训练法":{"name":"超等长训练法","subject":"运动训练学","subjectId":"training","category":"力量训练","summary":"超等长训练法是指肌肉被快速地拉长，然后快速收缩，利用肌腱弹性、肌肉收缩性和牵张反射来发展力量的训练形式。","source":"wiki/concepts/超等长训练法.md"},"金字塔训练法":{"name":"金字塔训练法","subject":"运动训练学","subjectId":"training","category":"力量训练","summary":"金字塔训练法是指从一定负荷强度开始，逐渐递增强度，直到最大强度的训练方法。","source":"wiki/concepts/金字塔训练法.md"},"FITT-VP原则":{"name":"FITT-VP原则","subject":"运动训练学","subjectId":"training","category":"力量训练","summary":"运动处方的六大核心要素框架：频率(Frequency)、强度(Intensity)、时间(Time)、方式(Type)、总量(Volume)、进阶(Progression)。","source":"wiki/concepts/FITT-VP原则.md"},"学校体育":{"name":"学校体育","subject":"学校体育学","subjectId":"school","category":"学校体育学","summary":"学校体育是以增强学生体质、传递体育文化为目的的教育过程，是学校教育的重要组成部分，与德育、智育、美育共同构成学校教育的完整体系。","source":"wiki/concepts/学校体育.md"},"学校体育四大功能":{"name":"学校体育四大功能","subject":"学校体育学","subjectId":"school","category":"学校体育学","summary":"学校体育功能是指学校体育在一定环境和条件下对人和社会发挥的作用，主要包括教育功能、健身功能、文化功能、社会功能四大方面。","source":"wiki/concepts/学校体育四大功能.md"},"学校体育目标体系":{"name":"学校体育目标体系","subject":"学校体育学","subjectId":"school","category":"学校体育学","summary":"学校体育目标是学校体育工作的出发点和归宿，是学校体育在一定时期内预期达到的成果和规格，构成包含总目标→学段目标→学年目标→单元目标→课时目标的五级层次体系。","source":"wiki/concepts/学校体育目标体系.md"},"终身体育":{"name":"终身体育","subject":"学校体育学","subjectId":"school","category":"学校体育学","summary":null,"source":"wiki/concepts/终身体育.md"},"社区体育":{"name":"社区体育","subject":"学校体育学","subjectId":"school","category":"学校体育学","summary":null,"source":"wiki/concepts/社区体育.md"},"体育课程":{"name":"体育课程","subject":"学校体育学","subjectId":"school","category":"学校体育学","summary":"体育与健康课程是一门以身体练习为主要手段，以体育与健康知识、技能和方法为主要学习内容，以增进学生健康、培养学生终身体育意识和能力为主要目标的课程。","source":"wiki/concepts/体育课程.md"},"体育课程编制":{"name":"体育课程编制","subject":"学校体育学","subjectId":"school","category":"学校体育学","summary":"体育课程编制是根据学校教育目标和体育课程标准，系统设计体育课程目标、内容、实施和评价方案的过程，包含课程目标确定→课程内容选择→课程内容组织→课程实施→课程评价五个阶段。","source":"wiki/concepts/体育课程编制.md"},"核心素养":{"name":"核心素养","subject":"学校体育学","subjectId":"school","category":"学校体育学","summary":"体育与健康学科核心素养是学生通过体育与健康课程学习而逐步形成的正确价值观、必备品格和关键能力，包括运动能力、健康行为、体育品德三个方面。","source":"wiki/concepts/核心素养.md"},"五育融合":{"name":"五育融合","subject":"学校体育学","subjectId":"school","category":"学校体育学","summary":"五育融合是指在教育实践中将德育、智育、体育、美育、劳动教育有机融合，形成德智体美劳全面培养的教育体系，体育在其中发挥独特的身体教育价值和跨育桥梁作用。","source":"wiki/concepts/五育融合.md"},"体教融合":{"name":"体教融合","subject":"学校体育学","subjectId":"school","category":"学校体育学","summary":"体教融合是新时代我国学校体育改革的核心政策方向，强调体育与教育在理念、资源、机制上的深度融合，以促进青少年文化学习和体育锻炼协调发展，培养全面发展的高素质人才和竞技体育后备人才。","source":"wiki/concepts/体教融合.md"},"课程思政":{"name":"课程思政","subject":"学校体育学","subjectId":"school","category":"学校体育学","summary":"体育课程思政是将思想政治教育有机融入体育教学全过程，以构建全员、全程、全方位育人格局为目标，实现体育与德育的深度融合，落实\"立德树人\"根本任务。","source":"wiki/concepts/课程思政.md"},"跨学科主题教育":{"name":"跨学科主题教育","subject":"学校体育学","subjectId":"school","category":"学校体育学","summary":"跨学科主题教育是打破学科壁垒，以某一主题为核心整合多学科知识和方法的教学活动，在体育教学中体现为以体育活动为载体融合其他学科知识实现综合育人。","source":"wiki/concepts/跨学科主题教育.md"},"体育教学":{"name":"体育教学","subject":"学校体育学","subjectId":"school","category":"学校体育学","summary":null,"source":"wiki/concepts/体育教学.md"},"体育教学六大原则":{"name":"体育教学六大原则","subject":"学校体育学","subjectId":"school","category":"学校体育学","summary":"体育教学原则是长期体育教学实践经验的科学总结和概括，是体育教学客观规律的正确反映，是体育教学工作必须遵循的基本要求和准则。","source":"wiki/concepts/体育教学六大原则.md"},"学生主体性原则":{"name":"学生主体性原则","subject":"学校体育学","subjectId":"school","category":"学校体育学","summary":null,"source":"wiki/concepts/学生主体性原则.md"},"分组教学":{"name":"分组教学","subject":"学校体育学","subjectId":"school","category":"学校体育学","summary":"分组教学是体育教学中最基本的教学组织形式之一，指体育教师按照某种特定的方法将学生分为若干组进行的教学活动。","source":"wiki/concepts/分组教学.md"},"体育教学方法":{"name":"体育教学方法","subject":"学校体育学","subjectId":"school","category":"学校体育学","summary":"体育教学方法是在体育教学过程中，教师和学生为实现体育教学目标、完成体育教学任务而采取的教与学相互作用的活动方式的总称，按信息传递方式分为五大类。","source":"wiki/concepts/体育教学方法.md"},"体育教学目标层次":{"name":"体育教学目标层次","subject":"学校体育学","subjectId":"school","category":"学校体育学","summary":"体育教学目标是体育教学中师生预期达到的学习结果和标准，按层级分为学年目标→单元目标→课时目标三个层次，每个层次从运动参与、运动技能、身体健康、心理健康与社会适应四个维度进行设定。","source":"wiki/concepts/体育教学目标层次.md"},"体育教学设计程序":{"name":"体育教学设计程序","subject":"学校体育学","subjectId":"school","category":"学校体育学","summary":"体育教学设计是体育教师在备课过程中，系统规划体育教学活动的过程，包含学情分析→确定目标→选择内容→设计方法→组织实施→评价反馈六大环节。","source":"wiki/concepts/体育教学设计程序.md"},"体育教学评价三类型":{"name":"体育教学评价三类型","subject":"学校体育学","subjectId":"school","category":"学校体育学","summary":"体育教学评价是对体育教学活动及其效果的价值判断过程，按功能分为诊断性评价、形成性评价、终结性评价三种类型，贯穿教学全过程。","source":"wiki/concepts/体育教学评价三类型.md"},"体育教师":{"name":"体育教师","subject":"学校体育学","subjectId":"school","category":"学校体育学","summary":"体育教师是在各级学校中对学生进行体育教育的教育工作者，是完成学校体育工作任务的具体执行者和组织者，承担体育教学、课外体育活动组织、运动训练指导和学校体育管理等职责。","source":"wiki/concepts/体育教师.md"},"体育教师基本职责":{"name":"体育教师基本职责","subject":"学校体育学","subjectId":"school","category":"学校体育学","summary":"体育教师是学校体育工作的具体执行者和组织者，其基本职责包括教学、训练、科研、管理、社会服务五个方面。","source":"wiki/concepts/体育教师基本职责.md"},"体育品德":{"name":"体育品德","subject":"学校体育学","subjectId":"school","category":"学校体育学","summary":null,"source":"wiki/concepts/体育品德.md"},"课余体育":{"name":"课余体育","subject":"学校体育学","subjectId":"school","category":"学校体育学","summary":"课余体育是指学生在课余时间里，运用各种身体练习和多种方法，以发展身体、增进健康、提高运动技术水平和丰富业余文化生活为目的而进行的多种形式内容的体育教育活动。它主要包括早操、课间操、班级体育活动、课余训练、课余竞赛以及校外体育、家庭体育等多种组织形式和内容。","source":"wiki/concepts/课余体育.md"},"课余体育特点与功能":{"name":"课余体育特点与功能","subject":"学校体育学","subjectId":"school","category":"学校体育学","summary":"课余体育是学生在课余时间里，运用各种身体练习和方法进行的体育锻炼活动，是学校体育的重要组成部分和体育课堂的延伸与补充。","source":"wiki/concepts/课余体育特点与功能.md"},"学校体育管理":{"name":"学校体育管理","subject":"学校体育学","subjectId":"school","category":"学校体育学","summary":"学校体育管理是对学校体育工作全过程进行计划、组织、协调、控制和评价的活动，涵盖教学管理、课余体育管理、师资管理、场地器材管理四大模块。","source":"wiki/concepts/学校体育管理.md"},"学校体育环境":{"name":"学校体育环境","subject":"学校体育学","subjectId":"school","category":"学校体育学","summary":null,"source":"wiki/concepts/学校体育环境.md"}},"cards":[{"id":"phys-vo2max","subjectId":"physiology","subject":"运动生理学","title":"最大摄氧量","topic":"有氧能力 · Fick 方程","prompt":"最大摄氧量反映哪一环节的综合能力？请写出定义，并用 Fick 关系说明它的两个决定因素。","answerLead":"最大摄氧量是大量肌群参加长时间剧烈运动、心肺功能和肌肉利用氧的能力达到极限时，单位时间内所能摄取的最大氧量。","answerPoints":["它反映机体摄入、运输和利用氧的综合能力，是评定有氧工作能力的常用金标准。","Fick 关系：VO₂max = 最大心输出量 × 最大动–静脉氧差。","库内页面还列出直接测量与间接推算两类方法；回答时注意区分“定义”“机制”和“测评”。"],"source":"wiki/concepts/最大摄氧量.md"},{"id":"phys-vt","subjectId":"physiology","subject":"运动生理学","title":"通气阈","topic":"有氧能力 · 无创指标","prompt":"什么是通气阈？它为什么会出现，又如何用于有氧训练？","answerLead":"通气阈是递增负荷运动中，肺通气量由线性增加转为非线性增加的转折点，与乳酸阈和无氧阈密切对应。","answerPoints":["机制线索：血乳酸堆积 → H⁺增加 → 化学感受器受刺激 → 呼吸加深加快 → 肺通气量陡升。","库内页面指出它通常与 4 mmol/L 乳酸阈对应，可作为无创评定有氧能力的指标。","应用：用通气阈对应的心率、功率或跑速划分有氧训练强度区间。"],"source":"wiki/concepts/通气阈.md"},{"id":"phys-epoc","subjectId":"physiology","subject":"运动生理学","title":"运动后过量氧耗","topic":"代谢与供能 · EPOC","prompt":"EPOC 指什么？运动结束后，机体为什么仍需要高于安静水平的摄氧量？","answerLead":"运动后过量氧耗（EPOC）是运动结束后肌肉活动虽已停止，机体摄氧量却不能立即回到安静水平、在一段时间内仍高于安静状态的现象。","answerPoints":["库内页面列举的恢复过程包括磷酸肌酸再合成、乳酸清除、体温恢复、Ca²⁺浓度恢复等。","心率与呼吸频率恢复、激素调节等同样需要额外耗氧。","答题时可先界定“运动后恢复期”，再按恢复任务分点展开。"],"source":"wiki/concepts/运动后过量氧耗.md"},{"id":"train-load","subjectId":"training","subject":"运动训练学","title":"训练负荷","topic":"训练安排 · 量与强度","prompt":"训练负荷的本质是什么？它由哪两个基本维度构成，各自反映什么特征？","answerLead":"训练负荷是运动训练过程中，以身体练习或心理刺激为基本手段，对运动员机体施加的训练刺激。","answerPoints":["负荷量：练习次数、时间、距离等，反映训练的数量特征。","负荷强度：练习重量、速度、难度等，反映训练的质量特征。","库内页面以“适宜负荷 → 疲劳 → 恢复 → 超量恢复 → 再训练”说明负荷安排的理论基础。"],"source":"wiki/concepts/训练负荷.md"},{"id":"train-interval","subjectId":"training","subject":"运动训练学","title":"间歇训练法","topic":"训练方法 · 间歇","prompt":"什么是间歇训练法？它最关键的两个限定是什么？","answerLead":"间歇训练法是对练习过程的间歇时间具有严格规定，使机体处于不完全恢复状态下，反复进行训练的练习方法。","answerPoints":["关键限定：间歇时间有严格规定；机体在两次练习之间处于不完全恢复状态。","库内关联：与重复训练法、持续训练法、配速–节奏训练法并列；下位有高强度间歇训练。"],"source":"wiki/concepts/间歇训练法.md"},{"id":"train-twin","subjectId":"training","subject":"运动训练学","title":"双子模型","topic":"竞技能力 · 复合模型","prompt":"双子模型由哪两个模型组合？它怎样看待竞技能力各因素之间的关系？","answerLead":"双子模型是木桶模型与积木模型组合而成的复合结构模型。","answerPoints":["木桶模型强调各竞技能力要素协调、全面发展，以补短保持均衡；积木模型强调非均衡结构中的互补与代偿。","双子模型既重视竞技能力各因素的整体性与整合性，也重视各因素的互补性。","库内页面提示：不同运动员、不同训练阶段、不同竞技能力可有所侧重。"],"source":"wiki/concepts/双子模型.md · wiki/concepts/木桶理论.md · wiki/concepts/积木模型.md"},{"id":"school-functions","subjectId":"school","subject":"学校体育学","title":"学校体育四大功能","topic":"总论 · 四大功能","prompt":"学校体育有哪四大功能？请各用一句话说明，并指出哪项被视为最本质、最独特的功能。","answerLead":"学校体育主要包括教育功能、健身功能、文化功能、社会功能。","answerPoints":["教育功能：在全面发展教育中培养品德、增强体质、发展智力、提高审美，是素质教育的重要途径。","健身功能：促进生长发育、提高机能、发展身体素质与适应能力；库内页面将其视为最本质、最独特的功能。","文化功能：传承和发展体育精神文化、物质文化、制度文化，塑造校园体育氛围。","社会功能：培养规则意识、合作与竞争等社会适应能力，促进终身体育，输送体育后备人才。"],"source":"wiki/concepts/学校体育四大功能.md"},{"id":"school-principles","subjectId":"school","subject":"学校体育学","title":"体育教学六大原则","topic":"教学论 · 原则","prompt":"写出库内《体育教学六大原则》列出的六项原则；哪一项被标注为重点？","answerLead":"库内概念页把体育教学原则作为体育教学工作必须遵循的基本要求和准则，并列出六项：","answerPoints":["学生主体原则：尊重个体差异，发挥学生主观能动性；库内标为三星重点。","身心全面发展原则；技能教学为主原则；兴趣引导原则。","因材施教原则；负荷适宜原则。","记忆时可用“主体、全面、技能、兴趣、因材、负荷”提取。"],"source":"wiki/concepts/体育教学六大原则.md"},{"id":"school-evaluation","subjectId":"school","subject":"学校体育学","title":"体育教学评价三类型","topic":"评价 · 诊断 / 形成 / 终结","prompt":"按功能划分，体育教学评价有哪三类？分别在什么时间进行，核心用途是什么？","answerLead":"体育教学评价按功能可分为诊断性评价、形成性评价和终结性评价，贯穿教学全过程。","answerPoints":["诊断性评价：教学开始前，了解身体素质、技能基础、兴趣等起点，为教学设计提供依据。","形成性评价：教学过程中，持续收集进展信息，及时反馈并调整教与学。","终结性评价：教学单元或学期结束时，全面评定学习结果，判断教学目标达成程度。"],"source":"wiki/concepts/体育教学评价三类型.md"}],"question":{"id":"respiratory-endurance","title":"试述呼吸系统机能如何影响有氧耐力表现","label":"论述 · 呼吸与有氧耐力","source":"真题练习/试述呼吸系统机能如何影响有氧耐力表现.md","outline":[{"heading":"先搭总框架","text":"有氧耐力取决于氧气摄取、运输和利用三个环节的效率匹配；呼吸系统处在氧进入机体的第一环。"},{"heading":"01 肺通气能力","text":"最大通气量关系单位时间摄氧上限，肺泡通气量决定有效通气；通气不足会先造成氧供缺口。"},{"heading":"02 肺换气机能","text":"围绕肺扩散容量和通气血流比值展开；换气受限时，即使通气量充足，氧气也不能有效入血。"},{"heading":"03 呼吸肌耐力","text":"呼吸肌提前疲劳会提高呼吸做功与耗氧，并可通过血液重新分配减少运动肌氧供，使疲劳提前。"},{"heading":"04 呼吸调节能力","text":"随运动强度匹配呼吸频率与深度，满足代谢需要、维持酸碱平衡；调节不足会造成节律紊乱与氧供需失衡。"},{"heading":"收束到训练","text":"长期有氧训练可改善通气效率、换气能力、呼吸肌耐力与呼吸调节，从氧摄入端提升有氧耐力。"}]},"planMilestones":[{"date":"2026-06-13","label":"D1 · 三科启动","short":"D1","kind":"start"},{"date":"2026-08-14","label":"R1 计划结束","short":"R1","kind":"planned"},{"date":"2026-09-26","label":"R2 计划结束","short":"R2","kind":"planned"},{"date":"2026-10-02","label":"R3 计划结束","short":"R3","kind":"planned"},{"date":"2026-10-03","label":"应用期开始","short":"应用","kind":"phase"},{"date":"2026-12-20","label":"考研初试","short":"初试","kind":"exam"}],"firstDay":{"date":"2026-06-13","weekday":"星期六","title":"运动与骨骼肌 · 第一章 竞技体育与运动训练","flow":"逐篇通读 → 画框架图 → 自测检验","check":"生理 4 题 + 训练 4 题","physiology":["肌纤维类型","肌肉酸痛","训练对肌纤维影响","运动单位募集"],"training":["运动训练学的主要学科特征","竞技体育形成的基本动因","竞技体育的构成","竞技体育的基本特点"]},"plan":{"phases":[{"id":"r1","code":"R1","kicker":"第一轮","title":"建骨架","dates":"06.13 — 08.14","duration":"D1–D63 · 9周","desc":"全量覆盖，先搭起三科章节骨架。","tags":["通读","画框架","当天自测","周回顾"],"foot":"当前：D1 / D63 · 第 1 周刚启程","current":true},{"id":"r2","code":"R2","kicker":"第二轮","title":"填血肉","dates":"08.15 — 09.26","duration":"42天","desc":"逐篇精背，把知识骨架展开成完整答案。","tags":["逐篇精背","要点展开","查漏补缺"],"foot":"从“知道框架”到“写得出要点”"},{"id":"r3","code":"R3","kicker":"第三轮","title":"通经络","dates":"09.27 — 10.02","duration":"6天","desc":"跨科串联与全真模拟，打通章节边界。","tags":["跨科串联","全真模拟","限时输出"],"foot":"把分散知识组织成可调用的网络"},{"id":"app","code":"实战","kicker":"应用期","title":"冲刺实战","dates":"10.03 — 12.20","duration":"11周","desc":"专题实战 → 综合模拟 → 冲刺巩固。","tags":["专题实战","每周模拟","默写全网络","错题回顾"],"foot":"终点：2026.12.20 初试"}],"firstRound":[{"week":"W1","dayRange":"D1–D7","dates":"06.13–06.19","physiology":"骨骼肌 + 力量基础","training":"力量素质 / 训练方法","school":"—","rhythm":"D7 休息 · 周回顾","current":true},{"week":"W2","dayRange":"D8–D14","dates":"06.20–06.26","physiology":"血液 + 循环","training":"选材 + 有氧","school":"总论（上）","rhythm":"D14 休息 · 周回顾"},{"week":"W3","dayRange":"D15–D21","dates":"06.27–07.03","physiology":"呼吸 + 代谢","training":"训练方法","school":"总论（下）","rhythm":"D21 休息 · 周回顾"},{"week":"W4","dayRange":"D22–D28","dates":"07.04–07.10","physiology":"有氧 / 无氧","training":"体能（有氧 / 无氧）","school":"课程论","rhythm":"D28 休息 · 周回顾"},{"week":"W5","dayRange":"D29–D35","dates":"07.11–07.17","physiology":"神经 + 感觉 + 技能","training":"技术 + 战术","school":"教学论（上）","rhythm":"D35 休息 · 周回顾"},{"week":"W6","dayRange":"D36–D42","dates":"07.18–07.24","physiology":"—","training":"训练原则 + 竞技能力","school":"教学论（下）","rhythm":"D42 休息 · 周回顾"},{"week":"W7","dayRange":"D43–D49","dates":"07.25–07.31","physiology":"身体素质","training":"体能（力 / 速 / 耐 / 柔 / 敏）","school":"课余论","rhythm":"D49 休息 · 周回顾"},{"week":"W8","dayRange":"D50–D56","dates":"08.01–08.07","physiology":"疲劳 + 恢复 + 环境","training":"多年 / 年度训练","school":"管理论","rhythm":"D56 休息 · 周回顾"},{"week":"W9","dayRange":"D57–D63","dates":"08.08–08.14","physiology":"特殊人群 + 收尾","training":"周课训练 + 收尾","school":"热点 + 收尾","rhythm":"D63 休息 · 首轮收尾"}]}};
     (() => {
-      const STORAGE_KEY = 'sports-exam-workbench:v1';
+      const STORAGE_KEY = 'sports-exam-workbench:v2:first-day';
       const $ = (selector, root = document) => root.querySelector(selector);
       const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
       const pad2 = value => String(value).padStart(2, '0');
@@ -1212,10 +1300,10 @@
         }).formatToParts(date).reduce((out, part) => { out[part.type] = part.value; return out; }, {});
         return { year: parts.year, month: parts.month, day: parts.day, hour: parts.hour, minute: parts.minute };
       }
-      function todayISO() { const p = shanghaiParts(); return `${p.year}-${p.month}-${p.day}`; }
+      function todayISO() { return VAULT_DATA.meta.firstDayDate; }
       function shanghaiDateOfInstant(value) { const p = shanghaiParts(new Date(value)); return `${p.year}-${p.month}-${p.day}`; }
       function formatTimeCN(value = new Date()) { const p = shanghaiParts(new Date(value)); return `${p.hour}:${p.minute}`; }
-      function formatDateTimeCN(value) { const p = shanghaiParts(new Date(value)); return `${p.month}月${p.day}日 ${p.hour}:${p.minute}`; }
+      function formatDateTimeCN(value) { const p = shanghaiParts(new Date(value)); return `${humanDate(todayISO())} ${p.hour}:${p.minute}`; }
       function formatFullCN(iso) { const [y, m, d] = iso.split('-').map(Number); return `${y} 年 ${m} 月 ${d} 日 · ${weekdayOf(iso)}`; }
       function formatTodayHeading(iso) { const [, m, d] = iso.split('-').map(Number); return `${m} 月 ${d} 日 · ${weekdayOf(iso)}`; }
       function humanDate(iso) { const [, m, d] = iso.split('-').map(Number); return `${m}月${d}日`; }
@@ -1286,132 +1374,40 @@
       }
       if (!storageOK) $('#storageWarning').hidden = false;
 
-      /* ---------- Date-aware plan and overview ---------- */
-      function getPlanState(today) {
+      /* ---------- First-day overview and plan ---------- */
+      function renderFirstDayOverview() {
+        const workDate = VAULT_DATA.meta.firstDayDate;
         const exam = VAULT_DATA.meta.examDate;
-        const phase = (title, weekPill, desc, goals, start, end) => {
-          const total = diffDays(start, end) + 1;
-          const elapsed = Math.max(0, Math.min(total, diffDays(start, today) + 1));
-          return { title, weekPill, desc, goals, start, end, elapsed, total, percent: Math.round(elapsed / total * 100) };
-        };
-        if (today < '2026-06-13') {
-          const days = diffDays(today, '2026-06-13');
-          return { title: '尚未到 D1', weekPill: `还有 ${days} 天`, desc: '按最新版 v7.0 日期表，首轮将在 2026-06-13 启动。', goals: [{ title: '先核对计划版本', detail: '当前只显示时间表推算；库内进度仍待实际记录补充。' }], start: today, end: '2026-06-13', elapsed: 0, total: days + 1, percent: 0, pre: true };
-        }
-        if (today <= '2026-08-14') {
-          const day = diffDays('2026-06-13', today) + 1;
-          return phase('第一轮 · 建骨架', `第 ${Math.ceil(day / 7)} 周`, '按 v7.0 的第一轮安排，三科同步推进，并穿插框架复习与概念自测。', [{ title: '跟进当日新学框架', detail: '先搭章节骨架，再用主动回忆检查能否脱离资料复述。' }, { title: '保留复习节点', detail: '按当天新学、短期回看与每周集中回顾安排复习。' }], '2026-06-13', '2026-08-14');
-        }
-        if (today <= '2026-09-26') {
-          return phase('第二轮 · 填血肉', '逐篇精背', '按 v7.0 的第二轮安排，重点从搭建框架转向逐题充实要点。', [{ title: '用题驱动输出', detail: '把每个专题转成可作答的提纲，再补充机制、例子与关联。' }, { title: '记录仍不牢的要点', detail: '精背后留下的卡点，应进入下一轮主动回忆。' }], '2026-08-15', '2026-09-26');
-        }
-        if (today <= '2026-10-02') {
-          return phase('第三轮 · 通经络', '跨科串联', '按 v7.0 的第三轮安排，重点是跨科串联与全真模拟。', [{ title: '练习跨科串联', detail: '把生理机制、训练安排与学校体育情境放进同一个主题。' }, { title: '用模拟检验输出', detail: '按考试时限组织答案，再回顾遗漏的连接点。' }], '2026-09-27', '2026-10-02');
-        }
-        if (today <= exam) {
-          const total = diffDays('2026-10-03', exam) + 1;
-          const elapsed = diffDays('2026-10-03', today) + 1;
-          const week = Math.min(11, Math.ceil(elapsed / 7));
-          let subphase, desc, goals;
-          if (week <= 5) {
-            subphase = '专题实战';
-            desc = '按 v7.0 的应用期安排，当前处于专题实战段：合成主题，并进行历年真题限时作答。';
-            goals = [{ title: '合成主题', detail: '把分散考点组织成可展开的专题，先列结构再填内容。' }, { title: '真题限时作答', detail: '在限定时间内写出完整答案，再从要点覆盖与逻辑两方面复盘。' }];
-          } else if (week <= 9) {
-            subphase = '综合模拟';
-            desc = '按 v7.0 的应用期安排，当前处于综合模拟段：每周 2 次 3 小时模拟考。';
-            goals = [{ title: '每周 2 次 3 小时模拟考', detail: '按考试时长完整作答，训练时间分配与持续输出。' }, { title: '模拟后逐题复盘', detail: '把漏点与超时点转成下一次训练的具体动作。' }];
-          } else {
-            subphase = '冲刺巩固';
-            desc = '按 v7.0 的阶段日期，当前处在应用期末段。以下是这一阶段列出的复习重点，不是已执行证明。';
-            goals = [{ title: '每日默写全网络', detail: '合上资料，按主题默写三科知识网络，再回看补漏。' }, { title: '错题回顾', detail: '回看错题与易混点，把仍不牢的条目放进下一轮自测。' }];
-          }
-          return { title: `应用期 · ${subphase}`, weekPill: `第 ${week} 周`, desc, goals, start: '2026-10-03', end: exam, elapsed, total, percent: Math.round(elapsed / total * 100) };
-        }
-        const over = diffDays(exam, today);
-        return { title: '初试已结束', weekPill: `已过 ${over} 天`, desc: '最新版计划的时间轴已经走到初试之后；后续目标应由你重新确认，工作台不替你预设。', goals: [{ title: '回看与重新规划', detail: '若继续学习，可先备份本机记录，再更新工作台中的计划与资料快照。' }], start: '2026-10-03', end: exam, elapsed: diffDays('2026-10-03', exam) + 1, total: diffDays('2026-10-03', exam) + 1, percent: 100 };
-      }
-
-      function renderDynamicOverview() {
-        const today = todayISO();
-        const exam = VAULT_DATA.meta.examDate;
-        const days = diffDays(today, exam);
-        $('#topDate').textContent = formatFullCN(today);
+        const days = diffDays(workDate, exam);
+        $('#topDate').textContent = formatFullCN(workDate);
         $('#examDateText').textContent = `${exam.replace(/-/g, '.')} · ${weekdayOf(exam)}`;
-        const topLabel = $('.cd-top span:first-child');
-        if (days > 0) {
-          $('#countdownNumber').textContent = pad2(days); $('#countdownUnit').textContent = '天'; $('#countdownNote').textContent = '按日历日计算';
-          $('#sideDays').textContent = pad2(days); $('#sideDaysUnit').textContent = '天'; topLabel.textContent = '距考研初试';
-        } else if (days === 0) {
-          $('#countdownNumber').textContent = '00'; $('#countdownUnit').textContent = '天'; $('#countdownNote').textContent = '今天初试';
-          $('#sideDays').textContent = '00'; $('#sideDaysUnit').textContent = '天 · 今天'; topLabel.textContent = '考研初试今天举行';
-        } else {
-          $('#countdownNumber').textContent = pad2(Math.abs(days)); $('#countdownUnit').textContent = '天'; $('#countdownNote').textContent = '初试已过';
-          $('#sideDays').textContent = pad2(Math.abs(days)); $('#sideDaysUnit').textContent = '天前'; topLabel.textContent = '初试已过去';
-        }
-        const plan = getPlanState(today);
-        $('#cdPhase').textContent = plan.title;
-        $('#cdPhaseSmall').textContent = plan.pre ? '按最新版计划日期表' : (today > exam ? '按最新版计划日期表' : '按最新版计划日期表推算');
-        $('#phaseHeading').textContent = plan.title;
-        $('#phaseWeek').textContent = plan.weekPill;
-        $('#phaseDesc').textContent = plan.desc;
-        $('#phaseGoals').innerHTML = plan.goals.map((goal, index) => `<div class="goal-item"><span class="goal-index">${pad2(index + 1)}</span><div><strong>${esc(goal.title)}</strong><span>${esc(goal.detail)}</span></div></div>`).join('');
-        $('#calendarLabel').textContent = plan.pre ? `距离 D1 还有 ${Math.max(0, diffDays(today, plan.end))} 天` : `${plan.title.split(' · ')[0]}日历经过 ${plan.elapsed} / ${plan.total} 天`;
-        $('#calendarFill').style.width = `${plan.percent}%`;
-        $('#calendarTrack').setAttribute('aria-valuenow', String(plan.percent));
-
-        const latest = VAULT_DATA.diary.latestDate;
-        const gap = Math.max(0, diffDays(latest, today));
-        $('#heroFreshness').textContent = gap === 0 ? `最新结构化日记是今天（${latest}）。` : `最新结构化日记停在 ${latest}，记录已滞后 ${gap} 天。`;
-        $('#staleBadge').textContent = gap === 0 ? '今天有结构化日记' : `当前已滞后 ${gap} 天`;
-
-        const d = VAULT_DATA.diary;
-        $('#heroDiaryCount').textContent = d.total;
-        $('#heroFsrsCount').textContent = VAULT_DATA.fsrs.total;
+        $('#heroDaysLeft').textContent = String(days);
+        $('#countdownNumber').textContent = pad2(days);
+        $('#countdownUnit').textContent = '天';
+        $('#sideDays').textContent = pad2(days);
+        $('#sideDaysUnit').textContent = '天';
+        $('#countdownNote').textContent = '从 D1 起算';
+        $('#cdPhase').textContent = '第一轮 · 建骨架';
+        $('#cdPhaseSmall').textContent = '第 1 周 · D1 刚刚启程';
         $('#heroQuestionCount').textContent = pad2(VAULT_DATA.actual.realQuestionFiles);
-        $('#recentDate').textContent = d.latestDate.replace(/-/g, '.');
-        $('#recentDay').textContent = `D${d.latestDay} · R${d.latestRound}`;
-        $('#recentTopic').textContent = d.latestTopic;
-
-        const milestones = VAULT_DATA.planMilestones.map(m => {
-          let classes = 'milestone', status = '计划日未到';
-          if (m.kind === 'start') {
-            if (today >= m.date) { classes += ' is-evidence'; status = '有实际日记'; } else { status = '计划启动日'; }
-          } else if (m.kind === 'exam') {
-            classes += ' is-exam';
-            if (days > 0) { classes += ' is-next'; status = `还有 ${days} 天`; }
-            else if (days === 0) { classes += ' is-next'; status = '就是今天'; }
-            else { status = `已过 ${Math.abs(days)} 天`; }
-          } else if (m.kind === 'phase') {
-            if (today >= m.date && today <= exam) { classes += ' is-current'; status = '当前阶段'; }
-            else if (today < m.date) { status = '计划阶段未到'; }
-            else { classes += ' is-passed'; status = '日期已过'; }
-          } else {
-            if (today > m.date) { classes += ' is-passed'; status = '日期已过 · 完成待核实'; }
-            else if (today === m.date) { classes += ' is-current'; status = '今天到计划日 · 完成待核实'; }
-            else { status = '计划日未到'; }
-          }
-          return `<li class="${classes}"><span class="mile-node" aria-hidden="true"></span><span class="mile-date">${m.date.slice(5).replace('-', '.')}</span><span class="mile-label">${esc(m.label)}</span><span class="mile-status">${esc(status)}</span></li>`;
-        }).join('');
-        $('#milestoneTrack').innerHTML = milestones;
+        $('#heroFreshness').textContent = `首日坐标已锁定：${workDate} · D1 · 第一轮第 1 周。`;
       }
 
-      function renderRawProgress() {
-        const fsrs = VAULT_DATA.fsrs;
-        $('#fsrsLegend').innerHTML = fsrs.subjects.map(s => `<li><span class="legend-name"><i class="legend-dot" style="--legend-color:${s.color}"></i>${esc(s.name)}</span><strong>${s.entries} 条</strong></li>`).join('');
-        const soft = { '运动生理学': '#FBE4DB', '运动训练学': '#DCEFEA', '学校体育学': '#E3E9FB' };
-        const note = s => {
-          if (s.name === '运动生理学') return `同名概念页匹配 ${s.matched} / ${s.entries} 条`;
-          if (s.name === '运动训练学') return `同名概念页匹配 ${s.matched} / ${s.entries} 条（题名式记录）`;
-          return `不同名称 ${s.unique} 个 · 同名概念页匹配 ${s.matched} / ${s.entries}`;
-        };
-        const rows = fsrs.subjects.map(s => `<article class="subject-progress-row" style="--subj:${s.color};--subj-soft:${soft[s.name]};--subj-ink:${SUBJECT_INK[s.name === '运动生理学' ? 'physiology' : s.name === '运动训练学' ? 'training' : 'school']}">
-          <div><div class="sp-title"><span class="sp-dot" aria-hidden="true"></span><h4>${esc(s.name)}</h4><span class="pending-tag">分科学习进度待补充</span></div>
-          <div class="sp-bar" role="progressbar" aria-label="${esc(s.name)}已记录复习比例" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
-          <div class="sp-foot"><span>已记录复习 <strong>0 / ${s.entries}</strong> 条</span><span>${esc(note(s))}</span></div></div>
-          <div class="sp-number"><strong>0%</strong><small>有复习日期</small></div></article>`).join('');
-        const evidence = `<div class="evidence-banner"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.2"/></svg><span><strong>54 篇日记的 completion 与 review_count 全为 0。</strong>分科完成率、掌握度与薄弱概念没有可靠数据，统一标为<strong>待补充</strong>；上方百分比只表示原始状态文件里有 lastReview 的比例。</span></div>`;
-        $('#subjectProgress').innerHTML = rows + evidence;
+      function renderPlan() {
+        const plan = VAULT_DATA.plan;
+        $('#phaseRoute').innerHTML = plan.phases.map(phase => `<article class="route-card route-${phase.id}${phase.current ? ' is-current' : ''}">
+          <div class="route-top"><span class="route-code">${esc(phase.code)}</span><span class="route-state">${phase.current ? '当前阶段' : '后续路线'}</span></div>
+          <p class="route-kicker">${esc(phase.kicker)}</p><h3>${esc(phase.title)}</h3>
+          <div class="route-date"><strong>${esc(phase.dates)}</strong><span>${esc(phase.duration)}</span></div>
+          <p class="route-desc">${esc(phase.desc)}</p><div class="route-tags">${phase.tags.map(tag => `<span>${esc(tag)}</span>`).join('')}</div>
+          <div class="route-foot">${esc(phase.foot)}</div></article>`).join('');
+        $('#firstRoundBody').innerHTML = plan.firstRound.map(week => `<tr class="${week.current ? 'is-current-week' : ''}">
+          <td class="week-cell" data-label="周次"><strong>${esc(week.week)}</strong><small>${esc(week.dayRange)}</small>${week.current ? '<span class="now-pill">正在这里</span>' : ''}</td>
+          <td class="date-cell" data-label="日期 / 学习日"><strong>${esc(week.dates)}</strong><small>${esc(week.dayRange)}</small></td>
+          <td class="subject-cell${week.physiology === '—' ? ' is-empty' : ''}" data-label="运动生理学">${esc(week.physiology)}</td>
+          <td class="subject-cell" data-label="运动训练学">${esc(week.training)}</td>
+          <td class="subject-cell${week.school === '—' ? ' is-empty' : ''}" data-label="学校体育学">${esc(week.school)}</td>
+          <td class="rhythm-cell" data-label="休息 / 节奏">${esc(week.rhythm)}</td></tr>`).join('');
       }
 
       /* ---------- Subject atlas and concept dialog ---------- */
@@ -1479,10 +1475,10 @@
 
       /* ---------- Today: tasks, note, timer ---------- */
       const BUILTIN_TASKS = [
-        { id: 'builtin-recall-network', tag: '主动回忆', tone: 'recall', title: '默写一条跨科知识网络', desc: '任选三科中的一条链路，先合上资料写出，再对照补漏。', source: '依据：346背诵计划 v7.0 应用期「冲刺巩固」· 每日默写全网络' },
-        { id: 'builtin-review-mistakes', tag: '错题回顾', tone: 'error', title: '回看一条易混点或错题', desc: '只挑一个卡点，写下下次仍要重做的关键词或步骤。', source: '依据：346背诵计划 v7.0 应用期「冲刺巩固」· 错题回顾' },
-        { id: 'builtin-concept-cards', tag: '概念自测', tone: 'card', title: '在复习区完成 3 张概念卡', desc: '先主动回忆，再揭示答案，按真实状态评分并看下次复习日。', source: '依据：概念记忆状态.md 的 104 条记录均无 lastReview；本机自测独立保存' },
-        { id: 'builtin-real-question', tag: '真题输出', tone: 'write', title: '为呼吸系统主观题列出答题框架', desc: '在真题区闭卷写出总论与四个机能维度，再对照参考脉络补漏。', source: '依据：真题练习/ 实际 1 题《试述呼吸系统机能如何影响有氧耐力表现》' }
+        { id: 'd1-physiology', tag: '生理新学', tone: 'recall', title: '运动与骨骼肌：通读 4 篇核心笔记', desc: '肌纤维类型、肌肉酸痛、训练对肌纤维影响、运动单位募集。先理解，再用自己的话复述。', source: '依据：_daily_plan_data.json · D1 新学 · 生理 4 篇' },
+        { id: 'd1-training', tag: '训练新学', tone: 'card', title: '竞技体育与运动训练：通读 4 个考点', desc: '运动训练学的主要学科特征、竞技体育形成的基本动因、竞技体育的构成、竞技体育的基本特点。', source: '依据：_daily_plan_data.json · D1 新学 · 训练 4 篇' },
+        { id: 'd1-framework', tag: '画框架', tone: 'error', title: '合上资料，画一张 D1 知识框架图', desc: '把肌肉如何收缩、为什么练、竞技体育由什么构成连成自己的结构，再对照笔记补漏。', source: '依据：D1 学习方法 · 逐篇通读 → 画框架图 → 自测检验' },
+        { id: 'd1-check', tag: '睡前自测', tone: 'write', title: '完成生理 4 题 + 训练 4 题，标记卡点', desc: '闭卷回答 D1 的 8 个检验点；答不顺的写成关键词，留给下一次间隔复习。', source: '依据：_daily_plan_data.json · D1 检验 · 生理 4 题 / 训练 4 题' }
       ];
       function ensureDay(date) {
         const old = state.days[date];
@@ -1506,6 +1502,16 @@
         $('#todayPercent').textContent = `${percent}%`;
         $('#todayFraction').textContent = `${done} / ${tasks.length}`;
         $('#taskCount').innerHTML = `<strong>${done}</strong> / ${tasks.length} 项已完成`;
+        $('#overviewPercent').textContent = String(percent);
+        $('#overviewTaskCount').innerHTML = `<strong>${done} / ${tasks.length}</strong> 项已完成`;
+        const circumference = 2 * Math.PI * 70;
+        const circle = $('#overviewDonutValue');
+        if (circle) { circle.style.strokeDasharray = circumference.toFixed(2); circle.style.strokeDashoffset = (circumference * (1 - percent / 100)).toFixed(2); }
+        const badge = $('#heroTodayBadge');
+        if (badge) {
+          badge.textContent = done === 0 ? '待启程' : done === tasks.length ? '今日完成' : '进行中';
+          badge.classList.toggle('is-muted', done === 0); badge.classList.toggle('is-current', done > 0);
+        }
       }
       function updateNoteCount() {
         const length = Array.from(state.days[todayISO()]?.note || '').length;
@@ -1542,7 +1548,7 @@
       function initToday() {
         const date = todayISO();
         const day = ensureDay(date);
-        $('#todayDateHeading').textContent = formatTodayHeading(date);
+        $('#todayDateHeading').textContent = `D1 · ${formatTodayHeading(date)}`;
         const noteInput = $('#dailyNote'); noteInput.value = day.note || '';
         updateNoteCount(); renderTasks();
         $('#taskList').addEventListener('change', event => {
@@ -1582,14 +1588,14 @@
         $('#timerToggle').textContent = t.running ? '暂停计时' : t.completed ? '再来一段' : remaining < t.duration ? '继续专注' : '开始专注';
         $$('.preset-btn').forEach(button => { const active = Number(button.dataset.minutes) === Number(t.minutes); button.classList.toggle('is-active', active); button.setAttribute('aria-pressed', String(active)); button.disabled = Boolean(t.running); });
         const today = todayISO();
-        const sessions = t.sessions.filter(item => item && shanghaiDateOfInstant(item.endedAt) === today);
+        const sessions = t.sessions.filter(item => item && (item.workDate ? item.workDate === today : shanghaiDateOfInstant(item.endedAt) === today));
         const minutes = sessions.reduce((sum, item) => sum + (Number(item.minutes) || 0), 0);
         $('#timerSessionCount').textContent = String(sessions.length); $('#timerMinutes').textContent = `${minutes} 分钟`;
       }
       function finishTimer(silent = false) {
         const t = state.timer; const endedAt = new Date(t.endAt || Date.now()).toISOString();
         t.running = false; t.endAt = null; t.remaining = 0; t.completed = true;
-        t.sessions.push({ minutes: t.minutes, endedAt }); if (t.sessions.length > 300) t.sessions = t.sessions.slice(-300);
+        t.sessions.push({ minutes: t.minutes, endedAt, workDate: todayISO() }); if (t.sessions.length > 300) t.sessions = t.sessions.slice(-300);
         saveState(); renderTimer(); if (!silent) showToast(`专注完成：${t.minutes} 分钟已记入今日。`, 'success');
       }
       function timerTick() {
@@ -1741,8 +1747,8 @@
 
       /* ---------- Navigation and local backups ---------- */
       function initNavigation() {
-        const ids = ['overview', 'subjects', 'today', 'review', 'drill', 'audit'];
-        const names = { overview: '备考总览', subjects: '三科入口', today: '今日学习', review: '概念复习', drill: '真题练习', audit: '口径核验' };
+        const ids = ['overview', 'subjects', 'today', 'review', 'drill', 'plan'];
+        const names = { overview: '首日总览', subjects: '三科入口', today: 'D1 学习', review: '概念复习', drill: '真题练习', plan: '备考计划表' };
         let queued = false;
         function updateActive() {
           queued = false; const marker = window.scrollY + Math.min(window.innerHeight * 0.36, 320); let current = ids[0];
@@ -1767,8 +1773,8 @@
       }
 
       /* ---------- Init ---------- */
-      renderDynamicOverview();
-      renderRawProgress();
+      renderFirstDayOverview();
+      renderPlan();
       renderSubjects();
       initToday();
       initTimer();
